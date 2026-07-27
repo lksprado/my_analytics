@@ -77,6 +77,8 @@ Other domains:
 
 [trecho removido]
 
+[trecho removido]
+
 ### Key patterns
 
 **JSON denormalization at staging:** Scraper and API sources store a single `payload jsonb` column. Staging models cast every field explicitly, e.g. `(payload ->> 'id')::int as game_id`. Never reference raw `payload` columns downstream of staging. Google Sheets and seed sources are not JSON — they arrive as text columns and are cleaned with the `clean_string` / `clean_integer` macros.
