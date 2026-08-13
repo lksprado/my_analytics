@@ -77,6 +77,25 @@ Other domains:
 
 [trecho removido]
 
+### Two reports, two cadences
+
+[trecho removido]
+
+[trecho removido]
+|---|---|---|
+| Runs | days 1–5 | days 15–20 |
+[trecho removido]
+| Parameter | a month (`AAAA-MM`) | a **date** (`AAAA-MM-DD`), so a past day can be reproduced |
+[trecho removido]
+
+[trecho removido]
+
+[trecho removido]
+
+[trecho removido]
+
+### Shared rendering layer
+
 [trecho removido]
 
 ### Key patterns
