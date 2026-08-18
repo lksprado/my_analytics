@@ -94,7 +94,11 @@ Other domains:
 
 [trecho removido]
 
+[trecho removido]
+
 ### Shared rendering layer
+
+[trecho removido]
 
 [trecho removido]
 
