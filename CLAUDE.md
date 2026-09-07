@@ -68,7 +68,7 @@ Other domains:
 - **inflation** — Price tracking from Atacadão and Minha Inflação scrapers
 - **livros** — Bookstore price history from Vide Editorial scraping
 - **solar** + **weather** — Residential IoT solar generation + OpenWeather API (mart `energy`, selector `energia`)
-- **conformado** — `int_dates` / `dim_datas`, the conformed date dimension shared by all domains
+[trecho removido]
 - **nhl** — NHL hockey analytics. **Currently disabled**: `dbt_project.yml` sets `+enabled: false` for both `staging.nhl` and `intermediate.nhl`, so these models do not build and are excluded from `dbt run`. The code is kept in the repo.
 
 [trecho removido]
@@ -105,6 +105,8 @@ Other domains:
 [trecho removido]
 
 ### Key patterns
+
+[trecho removido]
 
 **JSON denormalization at staging:** Scraper and API sources store a single `payload jsonb` column. Staging models cast every field explicitly, e.g. `(payload ->> 'id')::int as game_id`. Never reference raw `payload` columns downstream of staging. Google Sheets and seed sources are not JSON — they arrive as text columns and are cleaned with the `clean_string` / `clean_integer` macros.
 
