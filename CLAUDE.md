@@ -40,15 +40,27 @@ dbt docs generate && dbt docs serve
 dbt deps
 ```
 
+## Comments in SQL
+
+**Absolutely no comment that explains obvious code.** A comment is allowed only when it says something the code cannot: a data trap (`NULL` in the indexadores means "not published yet"), a choice that looks wrong but is deliberate (`LEFT` where `INNER` seems right, a cast after the `SUM` and not before), a platform gotcha (`SUM()` over `bigint` returns `NUMERIC`; `get_date_dimension`'s end date is exclusive), or a magic literal (a date, an algorithm). Keep it to the non-obvious fact, in as few lines as it takes.
+
+Never write:
+- what the model is, its grain or its columns — that goes in `_schema.yml`;
+- history (`antes era…`, `o refactor eliminou…`) — that is what git is for;
+- labels that repeat the next line (`-- PESO` above `THEN 'weight'`), section banners, or file paths;
+- commented-out code or lists of discarded source columns.
+
 ## Architecture
 
 ### Layer conventions
 
 | Layer | Materialization | Schema | Prefix | Purpose |
 |-------|----------------|--------|--------|---------|
-| Staging | `table` | `staging` | `stg_` | Extract and type-cast raw sources (JSON payloads, Google Sheets exports, seeds); add indexes via `post_hook` |
-| Intermediate | `view` | `intermediate` | `int_` (`int_dim_` / `int_fct_` in NHL) | Business logic joins; Kimball dimensions and facts |
-| Marts | `table` | `marts` | none in most domains, `mrt_` in energy | Analytics-ready models |
+| Staging | `table` | `staging_<subpasta>` | `stg_` | Extract and type-cast raw sources (JSON payloads, Google Sheets exports, seeds); add indexes via `post_hook` |
+| Intermediate | `view` | `intermediate_<subpasta>` | `int_` (`int_dim_` / `int_fct_` in NHL) | Business logic joins; Kimball dimensions and facts |
+| Marts | `table` | `marts_<subpasta>` | none in most domains, `mrt_` in energy | Analytics-ready models |
+
+[trecho removido]
 
 > **Materialization:** every mart is a `table` (`dbt_project.yml` → `marts: +materialized: table`). Some models set `materialized = 'table'` explicitly in their config, which is redundant but harmless. Nothing in the project uses PostgreSQL `MATERIALIZED VIEW` except the NHL parameter views — so no `REFRESH MATERIALIZED VIEW` step is needed anywhere.
 
