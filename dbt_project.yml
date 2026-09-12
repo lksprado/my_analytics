@@ -45,25 +45,3 @@ models:
         +enabled: false
     marts:
       +materialized: table
-
-# Tipos fixados nas seeds de investimentos faltantes: sem isso o dbt infere o
-# tipo da coluna a partir do conteúdo, e uma coluna de data inteiramente vazia
-# (data_emissao da titular) vira `integer` — quebrando o UNION de
-# int_renda_fixa_loop contra as seeds do titular e da titular, onde ela é `date`.
-seeds:
-  my_datawarehouse:
-    investimentos_faltantes_titular:
-      +column_types:
-        mes_base: date
-        data_emissao: date
-        data_vencimento: date
-    investimentos_faltantes_titular:
-      +column_types:
-        mes_base: date
-        data_emissao: date
-        data_vencimento: date
-    investimentos_faltantes_titular:
-      +column_types:
-        mes_base: date
-        data_emissao: date
-        data_vencimento: date
