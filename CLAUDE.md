@@ -18,10 +18,10 @@ dbt run
 # Run a single model
 [trecho removido]
 
-# Run a domain using selectors (energia | livros | inflation)
-dbt run --selector energia
-
 [trecho removido]
+
+# Run a domain by folder, when its tag does not cover every layer (energia: only the marts are tagged)
+dbt run --select path:models/staging/solar path:models/staging/weather path:models/marts/energy
 
 # Run a model and all its downstream dependents
 [trecho removido]
@@ -59,6 +59,7 @@ Never write:
 | Staging | `table` | `staging_<subpasta>` | `stg_` | Extract and type-cast raw sources (JSON payloads, Google Sheets exports, seeds); add indexes via `post_hook` |
 | Intermediate | `view` | `intermediate_<subpasta>` | `int_` (`int_dim_` / `int_fct_` in NHL) | Business logic joins; Kimball dimensions and facts |
 | Marts | `table` | `marts_<subpasta>` | none in most domains, `mrt_` in energy | Analytics-ready models |
+| Presentation | `table` | `presentation` | none | Demodados outputs ready for publication (governismo, e-Cidadania) |
 
 [trecho removido]
 
@@ -79,7 +80,8 @@ Other domains:
 
 - **inflation** — Price tracking from Atacadão and Minha Inflação scrapers
 - **livros** — Bookstore price history from Vide Editorial scraping
-- **solar** + **weather** — Residential IoT solar generation + OpenWeather API (mart `energy`, selector `energia`)
+- **solar** + **weather** — Residential IoT solar generation + OpenWeather API (mart `energy`)
+- **demodados** — Brazilian legislative data: staging `senado`, `camara_deputados`, `ecidadania`, `radar_congresso` (disabled in each model's config) and `ranking`; intermediate `parlamentares`, `votacoes` and `scores`; mart `demodados`; and the `presentation` layer
 [trecho removido]
 - **nhl** — NHL hockey analytics. **Currently disabled**: `dbt_project.yml` sets `+enabled: false` for both `staging.nhl` and `intermediate.nhl`, so these models do not build and are excluded from `dbt run`. The code is kept in the repo.
 
@@ -138,13 +140,11 @@ Other domains:
 
 ### Schema/YAML files
 
-- `models/staging/_sources.yml` — all 36 raw source tables
-- `models/staging/<domain>/_schema.yml` — staging documentation and tests, one file per domain folder
-- `models/intermediate/<domain>/_schema.yml` — intermediate documentation and tests
-- `models/marts/<domain>/_schema.yml` — mart documentation
+- `models/staging/_sources.yml` — **every** raw source, 58 tables. Raw data lives in the `raw_ingestion_dev` database, one schema per origin, and each schema is one dbt source named after it — except `radar` (schema `radar_congresso`) and `ranking` (schema `ranking_politicos`). Never declare sources in a subfolder.
+- `models/<camada>/<subpasta>/_schema.yml` — model documentation and tests, one file per folder that has models, documenting only that folder's models (`models/presentation/_schema.yml` for the presentation layer)
 [trecho removido]
 
-[trecho removido]
+**Naming:** always `_schema.yml` and `_sources.yml` — not `schema.yml`, `_<dominio>__models.yml` or `_<dominio>__sources.yml`.
 
 ## Dependencies
 
@@ -156,5 +156,6 @@ Other domains:
 ## Known Gaps (fora do escopo atual)
 
 [trecho removido]
-- Sources sem `freshness:` — nenhuma source em `_sources.yml` tem alerta de dados desatualizados configurado.
+- Sources em outro banco: as sources apontam para `raw_ingestion_dev`, mas o profile local conecta em `analytics_dev`, e o PostgreSQL não faz referência entre bancos (`cross-database references are not implemented`) nem há `postgres_fdw`. `dbt parse`/`compile` funcionam; `dbt run` local sobre staging, não.
+[trecho removido]
 - Domínio NHL desabilitado (`+enabled: false`): `stg_all_players.sql` duplica ~45 linhas de extração JSON entre `regular` e `playoffs`, e `stg_all_games_details` usa incremental por `game_id > max(game_id)`, que não cobre backfills.
