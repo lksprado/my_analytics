@@ -155,3 +155,73 @@ Eventos datados, fora da rotina, que explicam variação brusca com valores apro
 **Impacto em**: Gastos com Diversos
 
 **Status**: Realizado
+
+---
+
+**Fato**: Festa do Livro USP.
+
+**Contexto**: Evento anual com 50% de desconto e foram 40 livros ao preço médio de R$45.
+
+**Valor**: R$ 2000
+
+**Pessoas**: Lucas
+
+**Impacto em**: Gastos com Educação
+
+**Status**: Realizado
+
+---
+
+**Fato**: Curso Online de Filosofia.
+
+**Contexto**: Curso parcelado em 12x de R$99.
+
+**Valor**: R$ 99
+
+**Pessoas**: Lucas
+
+**Impacto em**: Gastos com Educação
+
+**Status**: Realizado
+
+---
+
+**Fato**: Décimo Terceiro.
+
+**Contexto**: Parcela 1/2.
+
+**Valor**: R$ 3.250
+
+**Pessoas**: Lucas
+
+**Impacto em**: Receita
+
+**Status**: Realizado
+
+---
+
+**Fato**: Assinatura Playstation Plus.
+
+**Contexto**: Assinatura anual.
+
+**Valor**: R$ 550
+
+**Pessoas**: Lucas e Jéssica
+
+**Impacto em**: Gastos com Assinatura
+
+**Status**: Realizado
+
+## Dezembro/2026
+
+**Fato**: Lucas perde o emprego.
+
+**Contexto**: Lucas é desligado da Afya em 04/12/2026 terminando um contrato de trabalho iniciado em 15/07/2026.
+
+**Valor**: R$ 0
+
+**Pessoas**: Lucas
+
+**Impacto em**: Receita
+
+**Status**: Realizado
