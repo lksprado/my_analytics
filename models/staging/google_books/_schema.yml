@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_google_books_livros
+    description: "Volume do Google Books encontrado para cada livro da seed_biblioteca, uma linha por livro."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - seed_name
+              - seed_author
+    columns:
+      - name: seed_name
+        description: "Título do livro na seed_biblioteca, em minúsculas e sem acento."
+        meta:
+          source_column: "titulo"
+        data_tests:
+          - not_null
+      - name: seed_author
+        description: "Autor do livro na seed_biblioteca, em minúsculas e sem acento."
+        meta:
+          source_column: "autor"
+        data_tests:
+          - not_null
+      - name: search_method
+        description: "Busca que achou o volume (isbn, titulo, autor, sobrenome); só isbn garante a mesma edição."
+        meta:
+          source_column: "busca"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["isbn", "titulo", "autor", "sobrenome"]
+      - name: google_book_id
+        description: "Id do volume no Google Books."
+        meta:
+          source_column: "id"
+        data_tests:
+          - not_null
+      - name: title
+        description: "Título do volume."
+        meta:
+          source_column: "title"
+      - name: subtitle
+        description: "Subtítulo do volume."
+        meta:
+          source_column: "subtitle"
+      - name: authors
+        description: "Autores do volume, separados por vírgula."
+        meta:
+          source_column: "authors"
+      - name: publisher
+        description: "Editora do volume."
+        meta:
+          source_column: "publisher"
+      - name: published_year
+        description: "Ano de publicação do volume."
+        meta:
+          source_column: "published_date"
+      - name: published_date
+        description: "Data de publicação do volume; nula quando a fonte só informa ano ou mês."
+        meta:
+          source_column: "published_date"
+      - name: page_count
+        description: "Número de páginas do volume."
+        meta:
+          source_column: "page_count"
+      - name: categories
+        description: "Categorias do Google Books, em inglês (Fiction, History etc.)."
+        meta:
+          source_column: "categories"
+      - name: language
+        description: "Idioma do volume, código ISO de 2 letras (pt, en, es)."
+        meta:
+          source_column: "language"
+      - name: isbn_10
+        description: "ISBN-10 do volume."
+        meta:
+          source_column: "isbn_10"
+      - name: isbn_13
+        description: "ISBN-13 do volume."
+        meta:
+          source_column: "isbn_13"
+      - name: description
+        description: "Descrição do volume."
+        meta:
+          source_column: "description"
+      - name: thumbnail_url
+        description: "URL da miniatura da capa."
+        meta:
+          source_column: "thumbnail"
+      - name: info_link
+        description: "Link da página do volume no Google Books ou Google Play."
+        meta:
+          source_column: "info_link"
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."

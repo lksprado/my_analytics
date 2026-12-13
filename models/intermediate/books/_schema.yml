@@ -79,3 +79,119 @@ models:
         description: "True se o preço da linha empata com o mínimo histórico - na última observação, a flag de oportunidade."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
+
+  - name: int_biblioteca_livros_fontes
+    description: "Livros da biblioteca pessoal com os dados de cada fonte lado a lado (ol_ Open Library, br_ BrasilAPI, gb_ Google Books). Grão: um livro da seed_biblioteca."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - name
+              - author
+    columns:
+      - name: name
+        description: "Título do livro, em minúsculas e sem acento."
+        data_tests:
+          - not_null
+      - name: author
+        description: "Autor do livro, em minúsculas e sem acento."
+        data_tests:
+          - not_null
+      - name: type
+        description: "Gênero do livro (ficcao, nao ficcao)."
+      - name: isbn
+        description: "ISBN da edição (10 ou 13 dígitos); nulo quando não cadastrado."
+      - name: original_name
+        description: "Título do livro como cadastrado, com acento."
+      - name: original_author
+        description: "Autor do livro como cadastrado, com acento."
+      - name: is_shared_isbn
+        description: "True se o ISBN é de mais de um livro da biblioteca (obra em volumes)."
+      - name: ol_isbn_consultado
+        description: "ISBN consultado na Open Library; nulo quando ela não achou o livro."
+      - name: ol_openlibrary_id
+        description: "Id da edição na Open Library."
+      - name: ol_title
+        description: "Título na Open Library."
+      - name: ol_subtitle
+        description: "Subtítulo na Open Library."
+      - name: ol_authors
+        description: "Autores na Open Library."
+      - name: ol_publishers
+        description: "Editoras na Open Library."
+      - name: ol_publish_places
+        description: "Locais de publicação na Open Library."
+      - name: ol_publish_year
+        description: "Ano de publicação na Open Library."
+      - name: ol_number_of_pages
+        description: "Número de páginas na Open Library."
+      - name: ol_subjects
+        description: "Assuntos na Open Library, em vários idiomas."
+      - name: ol_oclc
+        description: "Números OCLC (WorldCat)."
+      - name: ol_lc_classifications
+        description: "Classificação da Library of Congress."
+      - name: ol_dewey_decimal_class
+        description: "Classificação Decimal de Dewey."
+      - name: ol_cover_url
+        description: "URL da capa na Open Library."
+      - name: ol_url
+        description: "Link da edição na Open Library."
+      - name: br_isbn_consultado
+        description: "ISBN consultado na BrasilAPI; nulo quando ela não achou o livro."
+      - name: br_provider
+        description: "Provedor que respondeu na BrasilAPI (cbl, open-library)."
+      - name: br_title
+        description: "Título na BrasilAPI."
+      - name: br_subtitle
+        description: "Subtítulo na BrasilAPI."
+      - name: br_authors
+        description: "Autores e demais contribuidores na BrasilAPI."
+      - name: br_publisher
+        description: "Editora na BrasilAPI."
+      - name: br_location
+        description: "Cidade e UF de publicação na BrasilAPI."
+      - name: br_year
+        description: "Ano de publicação na BrasilAPI."
+      - name: br_page_count
+        description: "Número de páginas na BrasilAPI."
+      - name: br_format
+        description: "Formato registrado na BrasilAPI (physical, digital)."
+      - name: br_synopsis
+        description: "Sinopse na BrasilAPI."
+      - name: br_subjects
+        description: "Assuntos na BrasilAPI, em português."
+      - name: br_width_cm
+        description: "Largura do livro, em cm."
+      - name: br_height_cm
+        description: "Altura do livro, em cm."
+      - name: br_cover_url
+        description: "URL da capa na BrasilAPI."
+      - name: gb_google_book_id
+        description: "Id do volume no Google Books."
+      - name: gb_search_method
+        description: "Busca que achou o volume (isbn, titulo, autor, sobrenome); só isbn garante a mesma edição."
+      - name: gb_title
+        description: "Título no Google Books."
+      - name: gb_subtitle
+        description: "Subtítulo no Google Books."
+      - name: gb_authors
+        description: "Autores no Google Books."
+      - name: gb_publisher
+        description: "Editora no Google Books."
+      - name: gb_published_year
+        description: "Ano de publicação no Google Books."
+      - name: gb_page_count
+        description: "Número de páginas no Google Books."
+      - name: gb_categories
+        description: "Categorias do Google Books, em inglês."
+      - name: gb_language
+        description: "Idioma no Google Books, código ISO de 2 letras."
+      - name: gb_description
+        description: "Descrição no Google Books."
+      - name: gb_thumbnail_url
+        description: "URL da miniatura da capa no Google Books."
+      - name: gb_info_link
+        description: "Link do volume no Google Books."
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
