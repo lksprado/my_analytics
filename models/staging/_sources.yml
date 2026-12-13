@@ -201,12 +201,34 @@ sources:
 
 
   - name: google_books
+    description: "Google Books API (volumes), consultada para cada livro da seed_biblioteca por ISBN, título ou autor."
     schema: raw_google_books
     loaded_at_field: loaded_at_utc
     freshness:
       warn_after: {count: 160, period: hour}
     tables:
       - name: livros
+        description: "Volume encontrado para cada livro da seed_biblioteca."
+
+  - name: openlibrary
+    description: "Open Library Books API, consultada por ISBN para os livros da seed_biblioteca."
+    schema: raw_openlibrary
+    loaded_at_field: loaded_at_utc
+    freshness:
+      warn_after: {count: 160, period: hour}
+    tables:
+      - name: livros
+        description: "Edição encontrada para cada ISBN da seed_biblioteca."
+
+  - name: brasilapi
+    description: "BrasilAPI ISBN (dados da CBL e outros provedores), consultada por ISBN para os livros da seed_biblioteca."
+    schema: raw_brasilapi
+    loaded_at_field: loaded_at_utc
+    freshness:
+      warn_after: {count: 160, period: hour}
+    tables:
+      - name: livros
+        description: "Edição encontrada para cada ISBN da seed_biblioteca."
 
   - name: tse
     description: "Prestações de contas eleitorais do portal de dados abertos do TSE (https://dadosabertos.tse.jus.br), carregadas por arquivo e sem unificar os leiautes de cada época."
