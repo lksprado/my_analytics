@@ -1,0 +1,1099 @@
+version: 2
+
+models:
+  - name: stg_tse_receitas_candidatos
+    description: "Receitas declaradas por candidatos nas prestações de contas eleitorais do TSE, 2002 em diante, com os leiautes de cada época unificados. Grão: uma receita declarada; de 2018 em diante, a prestação sem receita vem numa linha com receita_sq nulo e valor zero."
+    columns:
+      - name: ano_eleicao
+        description: "Ano da eleição ordinária da prestação de contas; eleições suplementares entram no ano da ordinária."
+        meta:
+          source_column: "ano"
+          anos: "todos"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2002, 2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2020, 2024, 2026]
+                quote: false
+      - name: conjunto
+        description: "Conjunto de arquivos do TSE de origem (prestacao_contas, final, final_sup, candidatos, orgaos_partidarios)."
+        meta:
+          source_column: "conjunto"
+          anos: "todos"
+      - name: arquivo
+        description: "Caminho do arquivo de origem, relativo ao landing do lake."
+        meta:
+          source_column: "arquivo"
+          anos: "todos"
+        data_tests:
+          - not_null
+      - name: eleicao_id
+        description: "Código da eleição na Justiça Eleitoral, único por eleição e turno."
+        meta:
+          source_column: "cd_eleicao, cod__eleicao"
+          anos: "2012-2020, 2024-2026"
+      - name: eleicao
+        description: "Descrição da eleição (ex.: Eleições Municipais 2024, Eleição Suplementar de Rio das Ostras)."
+        meta:
+          source_column: "ds_eleicao, desc__eleicao"
+          anos: "2012-2020, 2024-2026"
+      - name: tipo_eleicao_codigo
+        description: "Código do tipo de eleição (1 suplementar, 2 ordinária, 3 consulta popular)."
+        meta:
+          source_column: "cd_tipo_eleicao"
+          anos: "2018-2020, 2024-2026"
+      - name: tipo_eleicao
+        description: "Tipo de eleição (Eleição Ordinária, Eleição Suplementar, Consulta Popular)."
+        meta:
+          source_column: "nm_tipo_eleicao"
+          anos: "2018-2020, 2024-2026"
+      - name: data_eleicao
+        description: "Data em que a eleição ocorreu."
+        meta:
+          source_column: "dt_eleicao"
+          anos: "2018-2020, 2024-2026"
+      - name: turno
+        description: "Último turno disputado pelo candidato prestador de contas (1, 2)."
+        meta:
+          source_column: "st_turno"
+          anos: "2018-2020, 2024-2026"
+      - name: tipo_prestacao_contas
+        description: "Tipo de entrega da prestação de contas (Final, Parcial, Relatório Financeiro, Regularização da Omissão)."
+        meta:
+          source_column: "tp_prestacao_contas"
+          anos: "2018-2020, 2024-2026"
+      - name: data_prestacao_contas
+        description: "Data de entrega da prestação de contas à Justiça Eleitoral."
+        meta:
+          source_column: "dt_prestacao_contas"
+          anos: "2018-2020, 2024-2026"
+      - name: gerado_em
+        description: "Data e hora (Brasília) em que o TSE gerou o arquivo."
+        meta:
+          source_column: "data_e_hora, dt_geracao, hh_geracao"
+          anos: "2010-2020, 2024-2026"
+      - name: prestador_contas_sq
+        description: "Sequencial do prestador de contas nos sistemas eleitorais, por eleição."
+        meta:
+          source_column: "sq_prestador_contas"
+          anos: "2018-2020, 2024-2026"
+      - name: cnpj_prestador_contas
+        description: "CNPJ de campanha do prestador de contas, só dígitos; não é o CNPJ de um doador."
+        meta:
+          source_column: "numero_cnpj_candidato, cd_num_cnpj, cnpj_prestador_conta, nr_cnpj_prestador_conta"
+          anos: "2006-2008, 2014-2020, 2024-2026"
+      - name: candidato_sq
+        description: "Sequencial do candidato nos sistemas eleitorais, por eleição; chave de cruzamento com outras bases do TSE, não é o número de urna."
+        meta:
+          source_column: "sequencial_candidato, sq_candidato"
+          anos: "2002, 2006-2020, 2024-2026"
+      - name: uf
+        description: "UF de abrangência do prestador de contas (BR para o nível nacional)."
+        meta:
+          source_column: "sg_uf, uf, sg_ue_sup, unidade_eleitoral_candidato, sg_ue_superior"
+          anos: "todos"
+      - name: unidade_eleitoral_sigla
+        description: "Sigla da unidade eleitoral: UF nos cargos estaduais, código TSE do município nos municipais, BR na eleição presidencial."
+        meta:
+          source_column: "sg_ue, sigla_da_ue, numero_ue"
+          anos: "2004, 2008, 2012-2020, 2024-2026"
+      - name: unidade_eleitoral
+        description: "Nome da unidade eleitoral (Brasil, UF ou município)."
+        meta:
+          source_column: "nm_ue, no_ue, nome_da_ue, municipio"
+          anos: "2004, 2008, 2012-2020, 2024-2026"
+      - name: cargo_codigo
+        description: "Código do cargo disputado."
+        meta:
+          source_column: "cd_cargo, codigo_cargo"
+          anos: "2004-2008, 2018-2020, 2024-2026"
+      - name: cargo
+        description: "Cargo disputado (ex.: Prefeito, Vereador, Deputado Federal)."
+        meta:
+          source_column: "ds_cargo, descricao_cargo, cargo"
+          anos: "todos"
+      - name: candidato_numero
+        description: "Número de urna do candidato."
+        meta:
+          source_column: "nr_cand, numero_candidato, nr_candidato"
+          anos: "todos"
+      - name: candidato_nome
+        description: "Nome completo do candidato."
+        meta:
+          source_column: "no_cand, nome_candidato, nm_candidato"
+          anos: "todos"
+      - name: candidato_cpf
+        description: "CPF do candidato, só dígitos."
+        meta:
+          source_column: "cd_num_cpf, cpf_do_candidato, nr_cpf_candidato"
+          anos: "2008-2020"
+      - name: vice_cpf
+        description: "CPF do candidato a vice ou suplente, só dígitos."
+        meta:
+          source_column: "cpf_do_vice_suplente, nr_cpf_vice_candidato"
+          anos: "2014-2020"
+      - name: partido_numero
+        description: "Número do partido."
+        meta:
+          source_column: "nr_part, numero_partido, nr_partido"
+          anos: "2004-2008, 2018-2020, 2024-2026"
+      - name: partido_sigla
+        description: "Sigla do partido."
+        meta:
+          source_column: "sg_part, sigla_partido, sigla__partido, sg_partido"
+          anos: "todos"
+      - name: partido_nome
+        description: "Nome do partido."
+        meta:
+          source_column: "nm_partido"
+          anos: "2018-2020, 2024-2026"
+      - name: genero
+        description: "Gênero do candidato, autodeclarado."
+        meta:
+          source_column: "sexo, ds_genero"
+          anos: "2008, 2018-2020, 2024-2026"
+      - name: cor_raca
+        description: "Cor/raça do candidato, autodeclarada."
+        meta:
+          source_column: "ds_cor_raca"
+          anos: "2018-2020, 2024-2026"
+      - name: titulo_eleitor
+        description: "Número do título eleitoral do candidato."
+        meta:
+          source_column: "ds_nr_titulo_eleitor"
+          anos: "2008"
+      - name: administrador_financeiro_nome
+        description: "Nome do administrador financeiro da campanha."
+        meta:
+          source_column: "nm_adm"
+          anos: "2008"
+      - name: administrador_financeiro_cpf
+        description: "CPF do administrador financeiro da campanha, só dígitos."
+        meta:
+          source_column: "cd_cpf_adm"
+          anos: "2008"
+      - name: entrega_em_conjunto
+        description: "Indica se a prestação foi entregue em conjunto com a do vice ou suplente (Sim, Nao)."
+        meta:
+          source_column: "entrega_em_conjunto_"
+          anos: "2010"
+      - name: receita_sq
+        description: "Sequencial do registro da receita nos sistemas eleitorais."
+        meta:
+          source_column: "sq_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: data_receita
+        description: "Data da receita declarada."
+        meta:
+          source_column: "dt_receita, data_receita, data_da_receita"
+          anos: "todos"
+      - name: valor_receita
+        description: "Valor da receita declarada, em R$."
+        meta:
+          source_column: "vr_receita, valor_receita"
+          anos: "todos"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: tipo_receita_codigo
+        description: "Código da conta de origem da receita (ex.: 10010300 recursos de pessoas jurídicas)."
+        meta:
+          source_column: "cd_titulo, codigo_tipo_receita, cd_origem_receita"
+          anos: "2004-2008, 2018-2020, 2024-2026"
+      - name: tipo_receita
+        description: "Origem da receita (ex.: Recursos de pessoas físicas, Recursos de pessoas jurídicas, Recursos próprios)."
+        meta:
+          source_column: "ds_titulo_trim, ds_titulo, tipo_receita, ds_origem_receita"
+          anos: "2004-2020, 2024-2026"
+      - name: fonte_recurso_codigo
+        description: "Código da fonte do recurso (0 Fundo Partidário, 1 Outros Recursos, 2 Fundo Especial, 9 não informado)."
+        meta:
+          source_column: "cd_fonte_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: fonte_recurso
+        description: "Fonte do recurso (Fundo Partidário, Fundo Especial, Outros Recursos)."
+        meta:
+          source_column: "fonte_recurso, ds_fonte_receita"
+          anos: "2010-2020, 2024-2026"
+      - name: natureza_receita_codigo
+        description: "Código da natureza do recurso (0 estimável, 1 financeiro)."
+        meta:
+          source_column: "cd_natureza_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: natureza_receita
+        description: "Natureza do recurso (Estimável, Financeiro)."
+        meta:
+          source_column: "ds_natureza_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: especie_recurso_codigo
+        description: "Código da espécie do recurso; a numeração muda entre os leiautes."
+        meta:
+          source_column: "tp_recurso, codigo_tipo_recurso, cd_esp_recurso, cd_especie_receita"
+          anos: "2004-2008, 2018-2020, 2024-2026"
+      - name: especie_recurso
+        description: "Espécie do recurso (ex.: Cheque, Em espécie, Transferência eletrônica, Estimado)."
+        meta:
+          source_column: "tp_recurso, tp_recurso_decode, descricao_tipo_recurso, ds_esp_recurso, especie_recurso, ds_especie_receita"
+          anos: "todos"
+      - name: descricao_receita
+        description: "Descrição da receita informada pelo prestador, sobretudo nas estimáveis em dinheiro."
+        meta:
+          source_column: "descricao_da_receita, ds_receita"
+          anos: "2010-2020, 2024-2026"
+      - name: natureza_recurso_estimavel
+        description: "Natureza do recurso estimável em dinheiro (ex.: serviços prestados, cessão de bens)."
+        meta:
+          source_column: "ds_natureza_recurso_estimavel"
+          anos: "2018-2020, 2024-2026"
+      - name: recibo_eleitoral_numero
+        description: "Número do recibo eleitoral emitido para a doação."
+        meta:
+          source_column: "numero_recibo_eleitoral, nr_recibo_doacao"
+          anos: "2010-2020, 2024-2026"
+      - name: documento_numero
+        description: "Número do documento da doação (cheque, transferência ou comprovante)."
+        meta:
+          source_column: "numero_do_documento, nr_documento_doacao"
+          anos: "2010-2020, 2024-2026"
+      - name: doador_cpf_cnpj
+        description: "CPF (11 dígitos) ou CNPJ (14 dígitos) do doador declarado, só dígitos."
+        meta:
+          source_column: "cd_cpf_cgc, cd_cpf_cgc_doa, numero_cpf_cgc_doador, cd_cpf_cnpj_doador, cpf_cnpj_do_doador, nr_cpf_cnpj_doador"
+          anos: "todos"
+      - name: doador_nome
+        description: "Nome do doador declarado à Justiça Eleitoral."
+        meta:
+          source_column: "no_doador, nome_doador, nm_doador, nome_do_doador"
+          anos: "todos"
+      - name: doador_nome_rfb
+        description: "Nome do doador no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador__receita_federal_, nm_doador_rfb"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_situacao_rfb
+        description: "Resultado do batimento do doador com a Receita Federal (ex.: Regular, Cancelado, Não batido na RFB)."
+        meta:
+          source_column: "rv_meaning, situacao_cadastral, situacaocadastral"
+          anos: "2004-2008"
+      - name: doador_cnae_codigo
+        description: "Código CNAE do doador pessoa jurídica."
+        meta:
+          source_column: "cod_setor_economico_do_doador, cd_cnae_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_cnae
+        description: "Atividade econômica (CNAE) do doador pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador, ds_cnae_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_uf
+        description: "UF do doador; a partir de 2012, só quando o doador é candidato ou órgão partidário."
+        meta:
+          source_column: "sg_uf_doador, unidade_eleitoral_doador, sg_ue_superior_1, sigla_ue_doador"
+          anos: "2002, 2006-2008, 2012-2020, 2024-2026"
+      - name: doador_municipio_codigo
+        description: "Código TSE do município do doador."
+        meta:
+          source_column: "sg_ue_1, cd_municipio_doador"
+          anos: "2008, 2018-2020, 2024-2026"
+      - name: doador_municipio
+        description: "Município do doador."
+        meta:
+          source_column: "nm_ue_1, nm_municipio_doador"
+          anos: "2008, 2018-2020, 2024-2026"
+      - name: doador_esfera_partidaria_codigo
+        description: "Código da esfera do órgão partidário doador (N nacional, E estadual, F estadual/distrital, M municipal, Z zonal, D distrital)."
+        meta:
+          source_column: "cd_esfera_partidaria_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_esfera_partidaria
+        description: "Esfera do órgão partidário doador."
+        meta:
+          source_column: "ds_esfera_partidaria_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_candidato_sq
+        description: "Sequencial do candidato doador nos sistemas eleitorais."
+        meta:
+          source_column: "sq_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_candidato_numero
+        description: "Número de urna do candidato doador."
+        meta:
+          source_column: "numero_candidato_doador, nr_candidato_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_cargo_codigo
+        description: "Código do cargo do candidato doador."
+        meta:
+          source_column: "cd_cargo_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_cargo
+        description: "Cargo do candidato doador."
+        meta:
+          source_column: "ds_cargo_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_partido_numero
+        description: "Número do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "numero_partido_doador, nr_partido_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_partido_sigla
+        description: "Sigla do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "sg_partido_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_partido_nome
+        description: "Nome do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "nm_partido_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_originario_cpf_cnpj
+        description: "CPF ou CNPJ, só dígitos, de quem gerou o recurso repassado entre candidatos ou partidos."
+        meta:
+          source_column: "cpf_cnpj_do_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_nome
+        description: "Nome do doador originário declarado à Justiça Eleitoral."
+        meta:
+          source_column: "nome_do_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_nome_rfb
+        description: "Nome do doador originário no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador_originario__receita_federal_"
+          anos: "2014-2016"
+      - name: doador_originario_tipo
+        description: "Tipo do doador originário (F pessoa física, J pessoa jurídica)."
+        meta:
+          source_column: "tipo_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_cnae
+        description: "Atividade econômica (CNAE) do doador originário pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador_originario"
+          anos: "2014"
+      - name: arquivo_origem
+        description: "Nome do arquivo bronze carregado na raw."
+        meta:
+          source_column: "arquivo_origem"
+          anos: "todos"
+      - name: loaded_at_utc
+        description: "Data/hora (UTC) de ingestão do registro na camada raw."
+        meta:
+          source_column: "loaded_at_utc"
+          anos: "todos"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_tse_receitas_comites
+    description: "Receitas declaradas por comitês financeiros nas prestações de contas eleitorais do TSE, 2002 a 2014, com os leiautes de cada época unificados. Grão: uma receita declarada por arquivo de origem."
+    columns:
+      - name: ano_eleicao
+        description: "Ano da eleição ordinária da prestação de contas; eleições suplementares entram no ano da ordinária."
+        meta:
+          source_column: "ano"
+          anos: "todos"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2002, 2004, 2006, 2008, 2010, 2012, 2014]
+                quote: false
+      - name: conjunto
+        description: "Conjunto de arquivos do TSE de origem (prestacao_contas, final, final_sup, candidatos, orgaos_partidarios)."
+        meta:
+          source_column: "conjunto"
+          anos: "todos"
+      - name: arquivo
+        description: "Caminho do arquivo de origem, relativo ao landing do lake."
+        meta:
+          source_column: "arquivo"
+          anos: "todos"
+        data_tests:
+          - not_null
+      - name: eleicao_id
+        description: "Código da eleição na Justiça Eleitoral, único por eleição e turno."
+        meta:
+          source_column: "cod__eleicao"
+          anos: "2012-2014"
+      - name: eleicao
+        description: "Descrição da eleição (ex.: Eleições Municipais 2024, Eleição Suplementar de Rio das Ostras)."
+        meta:
+          source_column: "desc__eleicao"
+          anos: "2012-2014"
+      - name: gerado_em
+        description: "Data e hora (Brasília) em que o TSE gerou o arquivo."
+        meta:
+          source_column: "data_e_hora"
+          anos: "2010-2014"
+      - name: comite_sq
+        description: "Sequencial do comitê financeiro nos sistemas eleitorais."
+        meta:
+          source_column: "sequencial_comite"
+          anos: "2012-2014"
+      - name: cnpj_prestador_contas
+        description: "CNPJ de campanha do prestador de contas, só dígitos; não é o CNPJ de um doador."
+        meta:
+          source_column: "cnpj, nr_cnpj, cnpj_prestador_conta"
+          anos: "2006, 2014"
+      - name: tipo_comite
+        description: "Tipo de comitê financeiro (ex.: Comitê Financeiro Único, Comitê Financeiro Municipal para Prefeito)."
+        meta:
+          source_column: "ds_orgao, tipo_comite"
+          anos: "todos"
+      - name: uf
+        description: "UF de abrangência do prestador de contas (BR para o nível nacional)."
+        meta:
+          source_column: "sg_uf, uf, sg_ue_sup, sg_ue_superior, sg_ue"
+          anos: "todos"
+      - name: unidade_eleitoral_sigla
+        description: "Sigla da unidade eleitoral: UF nos cargos estaduais, código TSE do município nos municipais, BR na eleição presidencial."
+        meta:
+          source_column: "sg_ue, numero_ue"
+          anos: "2004, 2008, 2012"
+      - name: unidade_eleitoral
+        description: "Nome da unidade eleitoral (Brasil, UF ou município)."
+        meta:
+          source_column: "no_ue, nm_ue, municipio"
+          anos: "2004, 2008, 2012"
+      - name: partido_numero
+        description: "Número do partido."
+        meta:
+          source_column: "nr_part, nr_partido"
+          anos: "2004-2008"
+      - name: partido_sigla
+        description: "Sigla do partido."
+        meta:
+          source_column: "sg_part, sg_partido, sigla_partido, sigla__partido"
+          anos: "todos"
+      - name: presidente_comite_nome
+        description: "Nome do presidente do comitê financeiro."
+        meta:
+          source_column: "nm_membro"
+          anos: "2008"
+      - name: presidente_comite_cpf
+        description: "CPF do presidente do comitê financeiro, só dígitos."
+        meta:
+          source_column: "nr_cpf"
+          anos: "2008"
+      - name: data_receita
+        description: "Data da receita declarada."
+        meta:
+          source_column: "dt_receita, data_da_receita"
+          anos: "todos"
+      - name: valor_receita
+        description: "Valor da receita declarada, em R$."
+        meta:
+          source_column: "vr_receita, valor_receita"
+          anos: "todos"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: tipo_receita_codigo
+        description: "Código da conta de origem da receita (ex.: 10010300 recursos de pessoas jurídicas)."
+        meta:
+          source_column: "cd_titulo"
+          anos: "2004-2008"
+      - name: tipo_receita
+        description: "Origem da receita (ex.: Recursos de pessoas físicas, Recursos de pessoas jurídicas, Recursos próprios)."
+        meta:
+          source_column: "ds_titulo_trim, tipo_receita"
+          anos: "2006-2014"
+      - name: fonte_recurso
+        description: "Fonte do recurso (Fundo Partidário, Fundo Especial, Outros Recursos)."
+        meta:
+          source_column: "fonte_recurso"
+          anos: "2010-2014"
+      - name: especie_recurso_codigo
+        description: "Código da espécie do recurso; a numeração muda entre os leiautes."
+        meta:
+          source_column: "tp_recurso, cd_esp_recurso"
+          anos: "2004-2008"
+      - name: especie_recurso
+        description: "Espécie do recurso (ex.: Cheque, Em espécie, Transferência eletrônica, Estimado)."
+        meta:
+          source_column: "tp_recurso, tp_recurso_decode, rv_meaning, ds_esp_recurso, especie_recurso"
+          anos: "todos"
+      - name: descricao_receita
+        description: "Descrição da receita informada pelo prestador, sobretudo nas estimáveis em dinheiro."
+        meta:
+          source_column: "descricao_da_receita"
+          anos: "2010-2014"
+      - name: tipo_documento
+        description: "Tipo do documento que comprova a receita."
+        meta:
+          source_column: "tipo_do_documento"
+          anos: "2010-2014"
+      - name: documento_numero
+        description: "Número do documento da doação (cheque, transferência ou comprovante)."
+        meta:
+          source_column: "numero_do_documento"
+          anos: "2010-2014"
+      - name: doador_cpf_cnpj
+        description: "CPF (11 dígitos) ou CNPJ (14 dígitos) do doador declarado, só dígitos."
+        meta:
+          source_column: "cd_cpf_cgc_doa, cd_cpf_cnpj_doador, cpf_cnpj_do_doador"
+          anos: "todos"
+      - name: doador_nome
+        description: "Nome do doador declarado à Justiça Eleitoral."
+        meta:
+          source_column: "no_doador, nm_doador, nome_do_doador"
+          anos: "todos"
+      - name: doador_nome_rfb
+        description: "Nome do doador no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador__receita_federal_"
+          anos: "2012-2014"
+      - name: doador_situacao_rfb
+        description: "Resultado do batimento do doador com a Receita Federal (ex.: Regular, Cancelado, Não batido na RFB)."
+        meta:
+          source_column: "rv_meaning, situacaocadastral"
+          anos: "2004-2008"
+      - name: doador_cnae_codigo
+        description: "Código CNAE do doador pessoa jurídica."
+        meta:
+          source_column: "cod_setor_economico_do_doador"
+          anos: "2014"
+      - name: doador_cnae
+        description: "Atividade econômica (CNAE) do doador pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador"
+          anos: "2012-2014"
+      - name: doador_uf
+        description: "UF do doador; a partir de 2012, só quando o doador é candidato ou órgão partidário."
+        meta:
+          source_column: "sg_uf_doador, sg_ue_superior_1, sigla_ue_doador"
+          anos: "2002, 2008, 2014"
+      - name: doador_municipio_codigo
+        description: "Código TSE do município do doador."
+        meta:
+          source_column: "sg_ue_1"
+          anos: "2008"
+      - name: doador_municipio
+        description: "Município do doador."
+        meta:
+          source_column: "nm_ue_1, no_ue"
+          anos: "2006-2008"
+      - name: doador_candidato_numero
+        description: "Número de urna do candidato doador."
+        meta:
+          source_column: "numero_candidato_doador"
+          anos: "nenhum"
+      - name: doador_partido_numero
+        description: "Número do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "numero_partido_doador"
+          anos: "2014"
+      - name: doador_originario_cpf_cnpj
+        description: "CPF ou CNPJ, só dígitos, de quem gerou o recurso repassado entre candidatos ou partidos."
+        meta:
+          source_column: "cpf_cnpj_do_doador_originario"
+          anos: "2014"
+      - name: doador_originario_nome
+        description: "Nome do doador originário declarado à Justiça Eleitoral."
+        meta:
+          source_column: "nome_do_doador_originario"
+          anos: "2014"
+      - name: doador_originario_nome_rfb
+        description: "Nome do doador originário no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador_originario__receita_federal_"
+          anos: "2014"
+      - name: doador_originario_tipo
+        description: "Tipo do doador originário (F pessoa física, J pessoa jurídica)."
+        meta:
+          source_column: "tipo_doador_originario"
+          anos: "2014"
+      - name: doador_originario_cnae
+        description: "Atividade econômica (CNAE) do doador originário pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador_originario"
+          anos: "2014"
+      - name: arquivo_origem
+        description: "Nome do arquivo bronze carregado na raw."
+        meta:
+          source_column: "arquivo_origem"
+          anos: "todos"
+      - name: loaded_at_utc
+        description: "Data/hora (UTC) de ingestão do registro na camada raw."
+        meta:
+          source_column: "loaded_at_utc"
+          anos: "todos"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_tse_receitas_partidos
+    description: "Receitas declaradas por direções partidárias (2010-2016) e órgãos partidários (2018 em diante) nas prestações de contas do TSE, leiautes unificados. Grão: uma receita declarada; de 2018 em diante, a prestação sem receita vem numa linha com receita_sq nulo e valor zero."
+    columns:
+      - name: ano_eleicao
+        description: "Ano da eleição ordinária da prestação de contas; eleições suplementares entram no ano da ordinária."
+        meta:
+          source_column: "ano"
+          anos: "todos"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2010, 2012, 2014, 2016, 2018, 2020, 2024, 2026]
+                quote: false
+      - name: conjunto
+        description: "Conjunto de arquivos do TSE de origem (prestacao_contas, final, final_sup, candidatos, orgaos_partidarios)."
+        meta:
+          source_column: "conjunto"
+          anos: "todos"
+      - name: arquivo
+        description: "Caminho do arquivo de origem, relativo ao landing do lake."
+        meta:
+          source_column: "arquivo"
+          anos: "todos"
+        data_tests:
+          - not_null
+      - name: eleicao_id
+        description: "Código da eleição na Justiça Eleitoral, único por eleição e turno."
+        meta:
+          source_column: "cod__eleicao"
+          anos: "2012-2016"
+      - name: eleicao
+        description: "Descrição da eleição (ex.: Eleições Municipais 2024, Eleição Suplementar de Rio das Ostras)."
+        meta:
+          source_column: "desc__eleicao"
+          anos: "2012-2016"
+      - name: tipo_eleicao_codigo
+        description: "Código do tipo de eleição (1 suplementar, 2 ordinária, 3 consulta popular)."
+        meta:
+          source_column: "cd_tipo_eleicao"
+          anos: "2018-2020, 2024-2026"
+      - name: tipo_eleicao
+        description: "Tipo de eleição (Eleição Ordinária, Eleição Suplementar, Consulta Popular)."
+        meta:
+          source_column: "nm_tipo_eleicao"
+          anos: "2018-2020, 2024-2026"
+      - name: tipo_prestacao_contas
+        description: "Tipo de entrega da prestação de contas (Final, Parcial, Relatório Financeiro, Regularização da Omissão)."
+        meta:
+          source_column: "tp_prestacao_contas"
+          anos: "2018-2020, 2024-2026"
+      - name: data_prestacao_contas
+        description: "Data de entrega da prestação de contas à Justiça Eleitoral."
+        meta:
+          source_column: "dt_prestacao_contas"
+          anos: "2018-2020, 2024-2026"
+      - name: gerado_em
+        description: "Data e hora (Brasília) em que o TSE gerou o arquivo."
+        meta:
+          source_column: "data_e_hora, dt_geracao, hh_geracao"
+          anos: "todos"
+      - name: prestador_contas_sq
+        description: "Sequencial do prestador de contas nos sistemas eleitorais, por eleição."
+        meta:
+          source_column: "sq_prestador_contas, sequencial_prestador_conta, sequencial_diretorio"
+          anos: "2012-2020, 2024-2026"
+      - name: cnpj_prestador_contas
+        description: "CNPJ de campanha do prestador de contas, só dígitos; não é o CNPJ de um doador."
+        meta:
+          source_column: "cnpj_prestador_conta, nr_cnpj_prestador_conta"
+          anos: "2014-2020, 2024-2026"
+      - name: esfera_partidaria_codigo
+        description: "Código da esfera do órgão partidário prestador (N nacional, F estadual/distrital, M municipal, Z zonal)."
+        meta:
+          source_column: "cd_esfera_partidaria"
+          anos: "2018-2020, 2024-2026"
+      - name: esfera_partidaria
+        description: "Esfera do diretório ou órgão partidário prestador (ex.: Direção Nacional, Direção Estadual/Distrital, Municipal)."
+        meta:
+          source_column: "tipo_partido, tipo_diretorio, ds_esfera_partidaria"
+          anos: "todos"
+      - name: uf
+        description: "UF de abrangência do prestador de contas (BR para o nível nacional)."
+        meta:
+          source_column: "uf, sg_uf"
+          anos: "todos"
+      - name: unidade_eleitoral_sigla
+        description: "Sigla da unidade eleitoral: UF nos cargos estaduais, código TSE do município nos municipais, BR na eleição presidencial."
+        meta:
+          source_column: "sigla_da_ue, numero_ue"
+          anos: "2012-2016"
+      - name: unidade_eleitoral
+        description: "Nome da unidade eleitoral (Brasil, UF ou município)."
+        meta:
+          source_column: "nome_da_ue, municipio"
+          anos: "2012-2016"
+      - name: municipio_codigo
+        description: "Código TSE do município do órgão partidário municipal."
+        meta:
+          source_column: "cd_municipio"
+          anos: "2018-2020, 2024-2026"
+      - name: municipio
+        description: "Município do órgão partidário municipal."
+        meta:
+          source_column: "nm_municipio"
+          anos: "2018-2020, 2024-2026"
+      - name: partido_numero
+        description: "Número do partido."
+        meta:
+          source_column: "nr_partido"
+          anos: "2018-2020, 2024-2026"
+      - name: partido_sigla
+        description: "Sigla do partido."
+        meta:
+          source_column: "sigla_partido, sigla__partido, sg_partido"
+          anos: "todos"
+      - name: partido_nome
+        description: "Nome do partido."
+        meta:
+          source_column: "nm_partido"
+          anos: "2018-2020, 2024-2026"
+      - name: receita_sq
+        description: "Sequencial do registro da receita nos sistemas eleitorais."
+        meta:
+          source_column: "sq_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: data_receita
+        description: "Data da receita declarada."
+        meta:
+          source_column: "dt_receita, data_da_receita"
+          anos: "todos"
+      - name: valor_receita
+        description: "Valor da receita declarada, em R$."
+        meta:
+          source_column: "vr_receita, valor_receita"
+          anos: "todos"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: tipo_receita_codigo
+        description: "Código da conta de origem da receita (ex.: 10010300 recursos de pessoas jurídicas)."
+        meta:
+          source_column: "cd_origem_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: tipo_receita
+        description: "Origem da receita (ex.: Recursos de pessoas físicas, Recursos de pessoas jurídicas, Recursos próprios)."
+        meta:
+          source_column: "tipo_receita, ds_origem_receita"
+          anos: "todos"
+      - name: fonte_recurso_codigo
+        description: "Código da fonte do recurso (0 Fundo Partidário, 1 Outros Recursos, 2 Fundo Especial, 9 não informado)."
+        meta:
+          source_column: "cd_fonte_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: fonte_recurso
+        description: "Fonte do recurso (Fundo Partidário, Fundo Especial, Outros Recursos)."
+        meta:
+          source_column: "fonte_recurso, ds_fonte_receita"
+          anos: "todos"
+      - name: natureza_receita_codigo
+        description: "Código da natureza do recurso (0 estimável, 1 financeiro)."
+        meta:
+          source_column: "cd_natureza_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: natureza_receita
+        description: "Natureza do recurso (Estimável, Financeiro)."
+        meta:
+          source_column: "ds_natureza_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: especie_recurso_codigo
+        description: "Código da espécie do recurso; a numeração muda entre os leiautes."
+        meta:
+          source_column: "cd_especie_receita"
+          anos: "2018-2020, 2024-2026"
+      - name: especie_recurso
+        description: "Espécie do recurso (ex.: Cheque, Em espécie, Transferência eletrônica, Estimado)."
+        meta:
+          source_column: "especie_recurso, ds_especie_receita"
+          anos: "todos"
+      - name: descricao_receita
+        description: "Descrição da receita informada pelo prestador, sobretudo nas estimáveis em dinheiro."
+        meta:
+          source_column: "descricao_da_receita, ds_receita"
+          anos: "todos"
+      - name: recibo_eleitoral_numero
+        description: "Número do recibo eleitoral emitido para a doação."
+        meta:
+          source_column: "numero_recibo_eleitoral, nr_recibo_doacao"
+          anos: "2012-2020, 2024-2026"
+      - name: tipo_documento
+        description: "Tipo do documento que comprova a receita."
+        meta:
+          source_column: "tipo_do_documento"
+          anos: "2010, 2014"
+      - name: documento_numero
+        description: "Número do documento da doação (cheque, transferência ou comprovante)."
+        meta:
+          source_column: "numero_do_documento, nr_documento_doacao"
+          anos: "todos"
+      - name: doador_cpf_cnpj
+        description: "CPF (11 dígitos) ou CNPJ (14 dígitos) do doador declarado, só dígitos."
+        meta:
+          source_column: "cpf_cnpj_do_doador, nr_cpf_cnpj_doador"
+          anos: "todos"
+      - name: doador_nome
+        description: "Nome do doador declarado à Justiça Eleitoral."
+        meta:
+          source_column: "nome_do_doador, nm_doador"
+          anos: "todos"
+      - name: doador_nome_rfb
+        description: "Nome do doador no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador__receita_federal_, nm_doador_rfb"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_cnae_codigo
+        description: "Código CNAE do doador pessoa jurídica."
+        meta:
+          source_column: "cod_setor_economico_do_doador, cd_cnae_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_cnae
+        description: "Atividade econômica (CNAE) do doador pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador, ds_cnae_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_uf
+        description: "UF do doador; a partir de 2012, só quando o doador é candidato ou órgão partidário."
+        meta:
+          source_column: "sigla_ue_doador, sg_uf_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_municipio_codigo
+        description: "Código TSE do município do doador."
+        meta:
+          source_column: "cd_municipio_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_municipio
+        description: "Município do doador."
+        meta:
+          source_column: "nm_municipio_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_esfera_partidaria_codigo
+        description: "Código da esfera do órgão partidário doador (N nacional, E estadual, F estadual/distrital, M municipal, Z zonal, D distrital)."
+        meta:
+          source_column: "cd_esfera_partidaria_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_esfera_partidaria
+        description: "Esfera do órgão partidário doador."
+        meta:
+          source_column: "ds_esfera_partidaria_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_candidato_sq
+        description: "Sequencial do candidato doador nos sistemas eleitorais."
+        meta:
+          source_column: "sq_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_candidato_numero
+        description: "Número de urna do candidato doador."
+        meta:
+          source_column: "numero_candidato_doador, nr_candidato_doador"
+          anos: "2012, 2016-2020, 2024-2026"
+      - name: doador_cargo_codigo
+        description: "Código do cargo do candidato doador."
+        meta:
+          source_column: "cd_cargo_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_cargo
+        description: "Cargo do candidato doador."
+        meta:
+          source_column: "ds_cargo_candidato_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_partido_numero
+        description: "Número do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "numero_partido_doador, nr_partido_doador"
+          anos: "2012-2020, 2024-2026"
+      - name: doador_partido_sigla
+        description: "Sigla do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "sg_partido_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_partido_nome
+        description: "Nome do partido do doador candidato ou órgão partidário."
+        meta:
+          source_column: "nm_partido_doador"
+          anos: "2018-2020, 2024-2026"
+      - name: doador_originario_cpf_cnpj
+        description: "CPF ou CNPJ, só dígitos, de quem gerou o recurso repassado entre candidatos ou partidos."
+        meta:
+          source_column: "cpf_cnpj_do_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_nome
+        description: "Nome do doador originário declarado à Justiça Eleitoral."
+        meta:
+          source_column: "nome_do_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_nome_rfb
+        description: "Nome do doador originário no cadastro da Receita Federal."
+        meta:
+          source_column: "nome_do_doador_originario__receita_federal_"
+          anos: "2014-2016"
+      - name: doador_originario_tipo
+        description: "Tipo do doador originário (F pessoa física, J pessoa jurídica)."
+        meta:
+          source_column: "tipo_doador_originario"
+          anos: "2014-2016"
+      - name: doador_originario_cnae
+        description: "Atividade econômica (CNAE) do doador originário pessoa jurídica."
+        meta:
+          source_column: "setor_economico_do_doador_originario"
+          anos: "2014"
+      - name: arquivo_origem
+        description: "Nome do arquivo bronze carregado na raw."
+        meta:
+          source_column: "arquivo_origem"
+          anos: "todos"
+      - name: loaded_at_utc
+        description: "Data/hora (UTC) de ingestão do registro na camada raw."
+        meta:
+          source_column: "loaded_at_utc"
+          anos: "todos"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_tse_receitas_doador_originario
+    description: "Doadores originários das receitas de candidatos e órgãos partidários, 2018 em diante: quem gerou o recurso repassado entre campanhas ou arrecadado por financiamento coletivo. Grão: um doador originário por receita; a receita sem doador originário vem com receita_sq nulo."
+    columns:
+      - name: ano_eleicao
+        description: "Ano da eleição ordinária da prestação de contas; eleições suplementares entram no ano da ordinária."
+        meta:
+          source_column: "ano"
+          anos: "todos"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2018, 2020, 2024, 2026]
+                quote: false
+      - name: conjunto
+        description: "Conjunto de arquivos do TSE de origem (prestacao_contas, final, final_sup, candidatos, orgaos_partidarios)."
+        meta:
+          source_column: "conjunto"
+          anos: "todos"
+      - name: arquivo
+        description: "Caminho do arquivo de origem, relativo ao landing do lake."
+        meta:
+          source_column: "arquivo"
+          anos: "todos"
+        data_tests:
+          - not_null
+      - name: tipo_prestador
+        description: "Tipo do prestador de contas que recebeu a receita (CANDIDATO, ORGAO_PARTIDARIO)."
+        meta:
+          source_column: "conjunto"
+          anos: "todos"
+      - name: eleicao_id
+        description: "Código da eleição na Justiça Eleitoral, único por eleição e turno."
+        meta:
+          source_column: "cd_eleicao"
+          anos: "todos"
+      - name: eleicao
+        description: "Descrição da eleição (ex.: Eleições Municipais 2024, Eleição Suplementar de Rio das Ostras)."
+        meta:
+          source_column: "ds_eleicao"
+          anos: "todos"
+      - name: tipo_eleicao_codigo
+        description: "Código do tipo de eleição (1 suplementar, 2 ordinária, 3 consulta popular)."
+        meta:
+          source_column: "cd_tipo_eleicao"
+          anos: "todos"
+      - name: tipo_eleicao
+        description: "Tipo de eleição (Eleição Ordinária, Eleição Suplementar, Consulta Popular)."
+        meta:
+          source_column: "nm_tipo_eleicao"
+          anos: "todos"
+      - name: data_eleicao
+        description: "Data em que a eleição ocorreu."
+        meta:
+          source_column: "dt_eleicao"
+          anos: "todos"
+      - name: turno
+        description: "Último turno disputado pelo candidato prestador de contas (1, 2)."
+        meta:
+          source_column: "st_turno"
+          anos: "todos"
+      - name: tipo_prestacao_contas
+        description: "Tipo de entrega da prestação de contas (Final, Parcial, Relatório Financeiro, Regularização da Omissão)."
+        meta:
+          source_column: "tp_prestacao_contas"
+          anos: "todos"
+      - name: data_prestacao_contas
+        description: "Data de entrega da prestação de contas à Justiça Eleitoral."
+        meta:
+          source_column: "dt_prestacao_contas"
+          anos: "todos"
+      - name: gerado_em
+        description: "Data e hora (Brasília) em que o TSE gerou o arquivo."
+        meta:
+          source_column: "dt_geracao, hh_geracao"
+          anos: "todos"
+      - name: prestador_contas_sq
+        description: "Sequencial do prestador de contas nos sistemas eleitorais, por eleição."
+        meta:
+          source_column: "sq_prestador_contas"
+          anos: "todos"
+      - name: uf
+        description: "UF de abrangência do prestador de contas (BR para o nível nacional)."
+        meta:
+          source_column: "sg_uf"
+          anos: "todos"
+      - name: receita_sq
+        description: "Sequencial do registro da receita nos sistemas eleitorais."
+        meta:
+          source_column: "sq_receita"
+          anos: "todos"
+      - name: data_receita
+        description: "Data da receita declarada."
+        meta:
+          source_column: "dt_receita"
+          anos: "todos"
+      - name: valor_receita
+        description: "Valor da receita declarada, em R$."
+        meta:
+          source_column: "vr_receita"
+          anos: "todos"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: descricao_receita
+        description: "Descrição da receita informada pelo prestador, sobretudo nas estimáveis em dinheiro."
+        meta:
+          source_column: "ds_receita"
+          anos: "todos"
+      - name: doador_originario_cpf_cnpj
+        description: "CPF ou CNPJ, só dígitos, de quem gerou o recurso repassado entre candidatos ou partidos."
+        meta:
+          source_column: "nr_cpf_cnpj_doador_originario"
+          anos: "todos"
+      - name: doador_originario_nome
+        description: "Nome do doador originário declarado à Justiça Eleitoral."
+        meta:
+          source_column: "nm_doador_originario"
+          anos: "todos"
+      - name: doador_originario_nome_rfb
+        description: "Nome do doador originário no cadastro da Receita Federal."
+        meta:
+          source_column: "nm_doador_originario_rfb"
+          anos: "todos"
+      - name: doador_originario_tipo
+        description: "Tipo do doador originário (F pessoa física, J pessoa jurídica)."
+        meta:
+          source_column: "tp_doador_originario"
+          anos: "todos"
+      - name: doador_originario_cnae_codigo
+        description: "Código CNAE do doador originário pessoa jurídica."
+        meta:
+          source_column: "cd_cnae_doador_originario"
+          anos: "nenhum"
+      - name: doador_originario_cnae
+        description: "Atividade econômica (CNAE) do doador originário pessoa jurídica."
+        meta:
+          source_column: "ds_cnae_doador_originario"
+          anos: "nenhum"
+      - name: arquivo_origem
+        description: "Nome do arquivo bronze carregado na raw."
+        meta:
+          source_column: "arquivo_origem"
+          anos: "todos"
+      - name: loaded_at_utc
+        description: "Data/hora (UTC) de ingestão do registro na camada raw."
+        meta:
+          source_column: "loaded_at_utc"
+          anos: "todos"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
