@@ -183,6 +183,14 @@ models:
           - accepted_values:
               arguments:
                 values: ["ficcao", "nao ficcao"]
+      - name: original_name
+        description: "Título do livro como cadastrado, com acento."
+        meta:
+          source_column: "livros"
+      - name: original_author
+        description: "Autor do livro como cadastrado, com acento."
+        meta:
+          source_column: "autor"
       - name: isbn
         description: "ISBN da edição (10 ou 13 dígitos); nulo quando não cadastrado."
         meta:
