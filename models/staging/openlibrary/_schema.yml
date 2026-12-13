@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_openlibrary_livros
+    description: "Edição da Open Library encontrada para cada ISBN da seed_biblioteca, uma linha por ISBN consultado."
+    columns:
+      - name: isbn_consultado
+        description: "ISBN da seed_biblioteca usado na consulta."
+        meta:
+          source_column: "isbn_consultado"
+        data_tests:
+          - unique
+          - not_null
+      - name: openlibrary_id
+        description: "Id da edição na Open Library (OL...M)."
+        meta:
+          source_column: "openlibrary_id"
+      - name: title
+        description: "Título da edição."
+        meta:
+          source_column: "title"
+      - name: subtitle
+        description: "Subtítulo da edição."
+        meta:
+          source_column: "subtitle"
+      - name: by_statement
+        description: "Indicação de responsabilidade como impressa na obra."
+        meta:
+          source_column: "by_statement"
+      - name: authors
+        description: "Autores ligados à obra, separados por vírgula; pode trazer variantes do mesmo nome."
+        meta:
+          source_column: "authors"
+      - name: publishers
+        description: "Editoras da edição, separadas por vírgula."
+        meta:
+          source_column: "publishers"
+      - name: publish_places
+        description: "Locais de publicação, separados por vírgula."
+        meta:
+          source_column: "publish_places"
+      - name: publish_date
+        description: "Data de publicação como informada, em formato livre."
+        meta:
+          source_column: "publish_date"
+      - name: publish_year
+        description: "Ano de publicação da edição."
+        meta:
+          source_column: "publish_date"
+      - name: number_of_pages
+        description: "Número de páginas da edição."
+        meta:
+          source_column: "number_of_pages"
+      - name: pagination
+        description: "Paginação como informada (ex.: 126p.)."
+        meta:
+          source_column: "pagination"
+      - name: subjects
+        description: "Assuntos da obra, separados por vírgula, em vários idiomas."
+        meta:
+          source_column: "subjects"
+      - name: isbn_10
+        description: "ISBN-10 da edição."
+        meta:
+          source_column: "isbn_10"
+      - name: isbn_13
+        description: "ISBN-13 da edição."
+        meta:
+          source_column: "isbn_13"
+      - name: oclc
+        description: "Números OCLC (WorldCat) da edição."
+        meta:
+          source_column: "oclc"
+      - name: lc_classifications
+        description: "Classificação da Library of Congress."
+        meta:
+          source_column: "lc_classifications"
+      - name: dewey_decimal_class
+        description: "Classificação Decimal de Dewey."
+        meta:
+          source_column: "dewey_decimal_class"
+      - name: notes
+        description: "Notas bibliográficas da edição."
+        meta:
+          source_column: "notes"
+      - name: cover_url
+        description: "URL da capa em tamanho grande."
+        meta:
+          source_column: "cover_url"
+      - name: url
+        description: "Link da edição na Open Library."
+        meta:
+          source_column: "url"
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
