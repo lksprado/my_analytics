@@ -230,3 +230,103 @@ models:
         description: "Preço médio de todas as observações do livro."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
+
+  - name: livros_biblioteca
+    description: "Biblioteca pessoal com o máximo de detalhe de cada livro. Grão: um livro da biblioteca."
+    config:
+      meta:
+        grain: "um livro da biblioteca pessoal"
+        primary_key:
+          - "livro_sk"
+        foreign_keys:
+          - "livro_sk -> dim_library_book"
+        source: "seeds.seed_biblioteca, raw_openlibrary.livros, raw_brasilapi.livros, raw_google_books.livros"
+        refresh_frequency: "sob demanda, quando a seed muda"
+        historical_coverage: "estado atual, sem histórico"
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('dim_library_book')
+    columns:
+      - name: livro_sk
+        description: "Chave do livro da biblioteca."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_library_book')
+                field: library_book_sk
+      - name: titulo
+        description: "Título do livro, com acento."
+        data_tests:
+          - not_null
+      - name: subtitulo
+        description: "Subtítulo do livro."
+      - name: autores
+        description: "Autores do livro, separados por vírgula; pode incluir tradutores."
+        data_tests:
+          - not_null
+      - name: tipo
+        description: "Gênero do livro (ficção, não ficção)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ficção", "não ficção"]
+      - name: isbn
+        description: "ISBN cadastrado na biblioteca (10 ou 13 dígitos)."
+      - name: isbn_13
+        description: "ISBN-13 do exemplar."
+      - name: editora
+        description: "Editora do exemplar."
+      - name: ano_publicacao
+        description: "Ano de publicação do exemplar."
+      - name: local_publicacao
+        description: "Local de publicação do exemplar."
+      - name: paginas
+        description: "Número de páginas do exemplar."
+      - name: formato_registrado
+        description: "Formato com que o ISBN foi registrado na CBL (physical, digital)."
+      - name: largura_cm
+        description: "Largura do livro, em cm."
+      - name: altura_cm
+        description: "Altura do livro, em cm."
+      - name: idioma
+        description: "Idioma do livro, código ISO de 2 letras."
+      - name: descricao
+        description: "Descrição ou sinopse do livro."
+      - name: categorias
+        description: "Categorias do Google Books, em inglês."
+      - name: assuntos
+        description: "Assuntos do livro."
+      - name: classificacao_dewey
+        description: "Classificação Decimal de Dewey."
+      - name: classificacao_lc
+        description: "Classificação da Library of Congress."
+      - name: oclc
+        description: "Números OCLC (WorldCat)."
+      - name: capa_url
+        description: "URL da capa."
+      - name: link_google_books
+        description: "Link do volume no Google Books."
+      - name: link_openlibrary
+        description: "Link da edição na Open Library."
+      - name: nome_biblioteca
+        description: "Título como cadastrado na biblioteca, em minúsculas e sem acento."
+      - name: autor_biblioteca
+        description: "Autor como cadastrado na biblioteca, em minúsculas e sem acento."
+      - name: busca_google_books
+        description: "Busca que achou o volume no Google Books (isbn, titulo, autor, sobrenome)."
+      - name: fl_google_books_mesma_edicao
+        description: "True se o volume do Google Books é a mesma edição do exemplar."
+      - name: fl_openlibrary
+        description: "True se a Open Library achou o livro."
+      - name: fl_brasilapi
+        description: "True se a BrasilAPI achou o livro."
+      - name: fl_google_books
+        description: "True se o Google Books achou o livro."
+      - name: qtd_fontes
+        description: "Quantas das três fontes acharam o livro (0 a 3)."
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
