@@ -1,175 +1,221 @@
-livros,autor,tipo
-O investidor de bom senso,John C. Bogle,não ficção
-storytelling com dados,Cole Nussbaumer Knaflic,não ficção
-Antifrágil,Nassim Nicholas Taleb,não ficção
-A essência da Estratégia,"Karen Maccreadi, Tim Phillips",não ficção
-Data Science para Negócios,"Foster Provost, Tom Fawcett",não ficção
-A segunda guerra mundial,Antony Beevor,não ficção
-filhos de sarajevo,Bruno Marfinati,não ficção
-o mais longo dos dias,Cornelius Ryan,não ficção
-with the old breed,E.B. Sledge,não ficção
-charlie oscar tango,"Eduardo Maia Betini, Fabiano Tomazi",não ficção
-guerra,ian morris,não ficção
-1932 a guerra de são paulo,Irany Paraná do Brasil,não ficção
-1932 São paulo em armas,João Paulo Martino,não ficção
-Dias de inferno na síria,Klester Cavalcanti,não ficção
-lion rampant,robert woollcombe,não ficção
-guerra secreta,Mark Mazzetti,não ficção
-a arte da guerra,Sun Tzu,não ficção
-uma breve história do século xx,Geoffrey Blainey,não ficção
-uma breve história do mundo,Geoffrey Blainey,não ficção
-guia politicamente incorreto da história do brasil,Leandro Narloch,não ficção
-politicamente incorreto o guia dos guias,Leandro Narloch,não ficção
-guia politicamente incorreto da economia brasileira,Leandro Narloch,não ficção
-guia politicamente incorreto da história do mundo,Leandro Narloch,não ficção
-guia politicamente incorreto da política brasileira,Rodrigo da Silva,não ficção
-guia politicamente incorreto da filosofia,Luiz Felipe Pondé,não ficção
-história concisa dos estados unidos da américa,Susan-Mary Grant,não ficção
-as idéias e mentes mais brilhantes de todos os tempos,Will Durant,não ficção
-sapiens uma breve história da humanidade,yuval noah harari,não ficção
-retórica,aristóteles,não ficção
-política,aristóteles,não ficção
-como vencer um debate sem precisar ter razão,"Arthur Schopenhauer, Olavo de Carvalho",não ficção
-38 estratégias para vencer qualquer debate,Arthur Schopenhauer,não ficção
-a arte da prudência,Baltasar Gracián,não ficção
-cristianismo puro e simples,C.S. Lewis,não ficção
-o saber dos antigos,giovanni reale,não ficção
-12 regras para a vida,Jordan B. Peterson,não ficção
-a república de platão,platão,não ficção
-as ideias têm consequências,richard weaver,não ficção
-em busca de sentido,Viktor E. Frankl,não ficção
-sobre a brevidade da vida,Sêneca,não ficção
-como as guerras civis começam,Barbara F. Walter,não ficção
-"sobre armas, leis e loucos",Bene Barbosa,não ficção
-"direitos máximos, deveres mínimos",Bruno Garschagen,não ficção
-técnicas de golpe de estado,curzio malaparte,não ficção
-o caminho da servidão,F. A. Hayek,não ficção
-da ditadura à democracia,Gene Sharp,não ficção
-o imbecil coletivo,Olavo de Carvalho,não ficção
-48 leis do poder,Robert Greene,não ficção
-jogando para ganhar,Roberto Motta,não ficção
-o choque de civilizações,samuel p. huntington,não ficção
-as ideias conservadoras,João Pereira Coutinho,não ficção
-por que o brasil é um país atrasado?,Luiz Philippe de Orleans e Bragança,não ficção
-Os 7 poderes,Luiz Philippe De Orleans e Bragança,não ficção
-a libertadora,"Ton Martins, Mario Jorge Panno de Mattos, Joanisval Brito, Renata Tavares",não ficção
-uma nova constituição para o brasil,Modesto Carvalhosa,não ficção
-o príncipe,Nicolau Maquiavel,não ficção
-brasil insurgente,Mércio Gomes,não ficção
-as leis da natureza humana,Robert Greene,não ficção
-introdução à ciência política,Darcy Azambuja,não ficção
-o jardim das aflições,Olavo de Carvalho,não ficção
-estudos de estratégia,Obino Lacerda Alvares,não ficção
-a ciência da política,Adriano Gianturco,não ficção
-as armas da persuasão,Robert B. Cialdini,não ficção
-33 estratégias de guerra,Robert Greene,não ficção
-O Essencial de Olavo de Carvalho,Olavo de Carvalho,não ficção
-Passaporte 2030,Guilherme Fiuza,não ficção
-Huckleberry Finn,Mark Twain,ficcção
-o estrangeiro,Albert Camus,ficcção
-e não sobrou nenhum,Agatha Christie,ficcção
-admirável mundo novo,Aldous Huxley,ficcção
-the beach,Alex Garland,ficcção
-Misto-quente,Charles Bukowski,ficcção
-mulheres,Charles Bukowski,ficcção
-cartas na rua,Charles Bukowski,ficcção
-um conto de duas cidades,Charles Dickens,ficcção
-great expectations,Charles Dickens,ficcção
-Cidade de ladrões,David Benioff,ficcção
-o deserto dos tártaros,Dino Buzzati,ficcção
-nada de novo no front,Erich Maria (pseud.) Remarque,ficcção
-o velho e o mar,Ernest Hemingway,ficcção
-crime e castigo,Fiódor Dostoiévski,ficcção
-memórias do subsolo,Fiódor Dostoiévski,ficcção
-irmãos karamazov,Fyodor Dostoevsky,ficcção
-a metamorfose,Franz Kafka,ficcção
-na colônia penal,Franz Kafka,ficcção
-a revolução dos bichos,George Orwell,ficcção
-cem anos de solidão,Gabriel García Márquez,ficcção
-1984,George Orwell,ficcção
-angústia,Graciliano Ramos,ficcção
-insônia,Graciliano Ramos,ficcção
-ilíada,Homero,ficcção
-pé na estrada,Jack Kerouac,ficcção
-ensaio sobre a cegueira,José Saramago,ficcção
-ensaio sobre a lucidez,José Saramago,ficcção
-o coração das trevas,Joseph Conrad,ficcção
-o apanhador no campo de centeio,J. D. Salinger,ficcção
-fome,Knut Hamsun,ficcção
-Matadouro cinco,Kurt Vonnegut,ficcção
-a morte de ivan ilitch,Liev Tolstói,ficcção
-anna karenina,Leo Tolstoi,ficcção
-triste fim de policarpo quaresma,Lima Barreto,ficcção
-dom casmurro,Machado de Assis,ficcção
-a insustentável leveza do ser,Milan Kundera,ficcção
-a vida como ela é,Nelson Rodrigues,ficcção
-alta fidelidade,Nick Hornby,ficcção
-o retrato de dorian gray,Oscar Wilde,ficcção
-senhor das moscas,William Golding,ficcção
-o corcunda de notredame,VICTOR HUGO,ficcção
-a montanha mágica,Thomas Mann,ficcção
-o senhor dos anéis a sociedade do anel,J.R.R. Tolkien,ficcção
-o senhor dos anéis as duas torres,J.R.R. Tolkien,ficcção
-o senhor dos anéis o retorno do rei,J.R.R. Tolkien,ficcção
-A queda de gondolin,J.R.R. Tolkien,ficcção
-Oblomov,Gontcharov,ficcção
-Pare de acreditar no governo,Bruno Garschagen,não ficção
-1177 o ano em que a civilização colapsou,Eric Cline,não ficção
-democracia o deus que falhou,Hans-Hermann Hoppe,não ficção
-os artigos federalistas,"Alexandre Hamilton, John Jay, James Madison",não ficção
-a rebelião das massas,José Ortega y Gasset,não ficção
-império de verdades,Luiz Philippe de Orleans e Bragança,não ficção
-as seis lições,Ludwig Von Mises,não ficção
-anatomia do estado,Murray N. Rothbard,não ficção
-esquerda e direita,Murray N. Rothbard,não ficção
-do espírito das leis,Montesquieu,não ficção
-aristóteles para todos,Mortimer J. Adler,não ficção
-dez erros filosóficos,Mortimer J. Adler,não ficção
-arriscando a própria pele,Nassim Nicholas Taleb,não ficção
-o poder dos boatos,Nicholas Difonzo,não ficção
-a nova era e a revolução cultural,Olavo de Carvalho,não ficção
-a filosofia e seu inverso,Olavo de Carvalho,não ficção
-a longa marcha da vaca para o brejo,Olavo de Carvalho,não ficção
-os eua e a nova ordem mundial,"Olavo De Carvalho, Alexandre Dugin",não ficção
-o foro de são paulo,Olavo de Carvalho,não ficção
-lógica socrática,Peter Kreeft,não ficção
-fim dos tempos,Peter Turchin,não ficção
-o banquete,Platão,não ficção
-a mente trágica,Robert D. Kaplan,não ficção
-os arquitetos das américas,Rodrigo Saraiva Marinho,não ficção
-esquerda caviar,Rodrigo Constantino,não ficção
-partido persuasão,Victor Palandi,não ficção
-guerra cultural na prática,"Cristián Rodrigo Iturralde, Eduardo Bolsonaro, Lara Brenne, Hélio Angotti",não ficção
-a corrupçao da inteligência,Flávio Gordon,não ficção
-SPQR,Mary Beard,não ficção
-ponerologia psicopatas no poder,Andrew Lobaczewski,não ficção
-a cultura importa,Roger Scruton,não ficção
-confissões de santo agostinho,Santo Agostinho,não ficção
-"tesouros, fantasmas e lendas de ouro preto",Angela Leite Xavier,não ficção
-walden and civil disobedience,Henry David Thoreau,não ficção
-a ciência médica de house,Andrew Holtz,não ficção
-arquipélago gulag,Aleksandr Soljenítsyn,não ficção
-noites brancas,Fiódor Dostoiévski,ficcção
-contos de kolimá,Varlam Chalamov,ficcção
-a linha de sombra,Joseph Conrad,ficcção
-lolita,Vladimir Nabokov,ficcção
-dublinenses,James Joyce,ficcção
-odisseia,Homero,ficcção
-essencial franz kafka,Franz Kafka,ficcção
-romeu e julieta,William Shakespeare,ficcção
-macbeth,William Shakespeare,ficcção
-hamlet,William Shakespeare,ficcção
-memórias da casa dos mortos,Fiódor Dostoiévski,ficcção
-Gente pobre & A anfitriã,Fiódor Dostoiévski,ficcção
-os demônios,Fiódor Dostoiévski,ficcção
-to kill a mocking bird,Harper Lee,ficcção
-almas mortas,Nikolai Gogol,ficcção
-madame bovary,Gustave Flaubert,ficcção
-viagens de gulliver,Jonathan Swift,ficcção
-novelas exemplares,Miguel de Cervantes,ficcção
-o sol também se levanta,Ernest Hemingway,ficcção
-dom quixote,Miguel de Cervantes,ficcção
-contos e novelas russas,"karamzin, gárchin, gógol, turguenev",ficcção
-frankestein,mary shelley,ficcção
-drácula,Bram Stocker,ficcção
-o médico e o monstro,Robert Louis Stevenson,ficcção
+livros,autor,tipo,isbn
+e não sobrou nenhum,agatha christie,ficcção,9788525049612
+o estrangeiro,albert camus,ficcção,9788501014869
+admirável mundo novo,aldous huxley,ficcção,9788525033222
+noites egípcias e outros contos,aleksandr púchikin,ficcção,9788577151721
+the beach,alex garland,ficcção,9780140258417
+homens em guerra,andreas latzko,ficcção,9788569002697
+"Ucrânia, diário de uma guerra",andrei kurkov,ficcção,9786554610865
+"drácula, o médio e o monstro, frankenstein","bram stoker, robert louis stevenson, bram stoker",ficcção,9788544001455
+cartas na rua,charles bukowski,ficcção,9786556661469
+Misto-quente,charles bukowski,ficcção,9788525414656
+mulheres,charles bukowski,ficcção,9788525433961
+great expectations,charles dickens,ficcção,9780199219766
+um conto de duas cidades,charles dickens,ficcção,9788574481807
+a divina comédia – inferno,dante alighieri,ficcção,9788573261202
+a divina comédia – paraíso,dante alighieri,ficcção,9788573261202
+a divina comédia – purgatório,dante alighieri,ficcção,9788573261202
+cidades de ladrões,david benioff,ficcção,9788539000968
+o deserto dos tártaros,dino buzzati,ficcção,9788520941799
+elogio da loucura,erasmo de rotterdam,ficcção,9788577153237
+nada de novo no front,erich maria remarque,ficcção,8501034541
+churchil entre o inferno e a história,ermano de melos alves,ficcção,9786550524197
+adeus as armas,ernest hemingway,ficcção,9788528618327
+contos - vol. 1,ernest hemingway,ficcção,9788528619201
+o sol também se levanta,ernest hemingway,ficcção,0
+o velho e o mar,ernest hemingway,ficcção,9788520000984
+por quem os sinos dobram,ernest hemingway,ficcção,9788528618341
+tempestades de aço,ernst jünger,ficcção,9786554610629
+crime de castigo,fiódor dostoiévski,ficcção,9788573266467
+gente pobre & a anfitriã,fiódor dostoiévski,ficcção,9786559100491
+irmãos kamarazov,fiódor dostoiévski,ficcção,9788544002193
+memórias da casa dos mortos,fiódor dostoiévski,ficcção,9788544002247
+memórias do subsolo,fiódor dostoiévski,ficcção,9788579492761
+noites brancas,fiódor dostoiévski,ficcção,9786584956933
+o jogador,fiódor dostoiévski,ficcção,9788544002360
+o sosia,fiódor dostoiévski,ficcção,9786559101337
+os demônios,fiódor dostoiévski,ficcção,9786586014891
+pantagruel e gargântua vol. 1,françois rabelais,ficcção,9786555250619
+a metamorfose,franz kafka,ficcção,9788579492822
+essencial franz kafka,franz kafka,ficcção,9788563560230
+na colônia penal,franz kafka,ficcção,9786580210121
+soldados rasos,frederic manning,ficcção,9788569002659
+a promessa & a pane,friedrich dürrenmatt,ficcção,9788574483009
+cem anos de solidão,gabriel garcía márquez,ficcção,9788501078896
+1984,george orwell,ficcção,9788535914849
+a revolução dos bichos,george orwell,ficcção,9788574024974
+angústia,graciliano ramos,ficcção,9788501115942
+insônia,graciliano ramos,ficcção,0
+sao bernardo,graciliano ramos,ficcção,9788501116192
+vidas secas,graciliano ramos,ficcção,9788501114778
+madame bovary,gustave flaubert,ficcção,0
+salammbô,gustave flaubert,ficcção,9788569002864
+to kill a mocking bird,harper lee,ficcção,9780062420701
+a volta do parafuso,henry james,ficcção,9788577151639
+ilíada,homero,ficcção,9788563560568
+odisseia,homero,ficcção,9788563560278
+dias malditos,ivan búnin,ficcção,9786554610445
+Oblomov,ivan gontcharóv,ficcção,9788535932461
+pais e filhos,ivan turguêniev,ficcção,9786580210947
+o apanhador no campo de centeio,j. d. salinger,ficcção,9788587575012
+A queda de godolin,j. r. r. tolkien,ficcção,9788595083653
+o senhor dos anéis: a sociedade do anel,j. r. r. tolkien,ficcção,9788533613379
+o senhor dos anéis: as duas torres,j. r. r. tolkien,ficcção,9788533613386
+o senhor dos anéis: o retorno do rei,j. r. r. tolkien,ficcção,9788533613393
+pé na estrada,jack kerouac,ficcção,9788525413208
+dublinenses,james joyce,ficcção,9788574025056
+orgulho e preconceito,jane austen,ficcção,9786586490305
+fausto,johann wolfgang von goethe,ficcção,9788544001196
+a leste do eden,john steinbeck,ficcção,9786555874242
+viagens de gulliver,jonathan swift,ficcção,0
+ensaio sobre a cegueira,josé saramago,ficcção,9788571644953
+ensaio sobre a lucidez,josé saramago,ficcção,9788535904802
+a linha de sombra,joseph conrad,ficcção,9788574024899
+o coração das trevas,joseph conrad,ficcção,0
+fome,knut hamsun,ficcção,9788561501143
+Matadouro cinco,kurt vonnegut,ficcção,9788551004593
+a morte de ivan ilytch,liev tolstói,ficcção,9788579492730
+ana karanenina,liev tolstói,ficcção,9788544002377
+triste fim de policarpo quaresma,lima barreto,ficcção,9788599896334
+dom casmurro,machado de assis,ficcção,9788599896266
+pequeno-burgueses,maksim górki,ficcção,9788577151967
+Huckleberry Finn,mark twain,ficcção,9781435159648
+dom quixote,miguel de cervantes,ficcção,9788544001257
+novelas exemplares,miguel de cervantes,ficcção,0
+a insustentável leveza do ser,milan kundera,ficcção,9788535928839
+a letra escarlate,nathaniel hawthorne,ficcção,9786580210909
+a vida como ela é,nelson rodrigues,ficcção,9788520927083
+alta fidelidade,nick hornby,ficcção,9788580867466
+almas mortas,nikolai gógol,ficcção,0
+o capote e outras histórias,nikolai gógol,ficcção,9788573264562
+o retrato de dorian gray,oscar wilde,ficcção,8533204507
+alexandre e césar,plutarco,ficcção,9786556405827
+édipo rei,sófocles,ficcção,9788577155507
+a montanha mágica,thomas mann,ficcção,9788535928204
+morte em veneza,thomas mann,ficcção,9788574025018
+essencial,thomas sowell,ficcção,9786559577187
+contos e novelas russas,vários autores,ficcção,9786559100927
+a margem esquerda,varlam chalámov,ficcção,9788573266276
+contos de kolimá 1,varlam chalámov,ficcção,9788573265828
+o corcunda de notredame,victor hugo,ficcção,9788537810880
+eneida,virgílio,ficcção,9788573265507
+ensaios seletos,virginia woolf,ficcção,9786555251753
+lolita,vladimir nabokov,ficcção,9788574024738
+cândido,voltaire,ficcção,9786586490442
+dias exemplares,walt whitman,ficcção,9788569002857
+senhor das moscas,william golding,ficcção,9788579622878
+a tragédia do rei lear,william shakespeare,ficcção,9788544001578
+hamlet,william shakespeare,ficcção,9788582850145
+macbeth,william shakespeare,ficcção,9788582852309
+romeu e julieta,william shakespeare,ficcção,9788582850404
+a ciência da política,adriano gianturco,não ficção,9788530982331
+arquipélago gulag,aleksandr soljenítsin,não ficção,9786554610025
+os artigos federalistas,"alexander hamilton, james madison, john jay",não ficção,9786559570577
+a ciência médica de house,andrew holtz,não ficção,9788576842316
+ponerologia psicopatas no poder,andrew m. łobaczewski,não ficção,9788567394145
+"tesouros, fantasma e lendas de ouro preto",angela leite xavier,não ficção,9786500231489
+A segunda guerra mundial,antony beevor,não ficção,9788501401663
+política,aristóteles,não ficção,0
+retórica,aristóteles,não ficção,9788581932439
+33 estrategias para vencer um debate,arthur schopenhauer,não ficção,9788562409028
+como vencer um debate sem precisar ter razão,"arthur schopenhauer, olavo de carvalho",não ficção,9788574752167
+a arte da prudência,baltasar gracián,não ficção,8533605692
+como guerras civis começam,barbara f. walter,não ficção,9786559790777
+"sobre armas, leis e loucos",benê barbosa,não ficção,9786587138084
+"direitos máximos, deveres mínimos",bruno garschagen,não ficção,9788501114532
+Pare de acreditar no governo,bruno garschagen,não ficção,9788501103628
+filhos de sarajevo,bruno marfinati,não ficção,9788599802120
+cristianismo puro e simples,c. s. lewis,não ficção,978857860177
+o poder dos boatos,nicholas difonzo,não ficção,9788535233131
+storytelling com dados,cole nussbaumer knaflic,não ficção,9788550804682
+o mais longo dos dias,cornelius ryan,não ficção,9788525430663
+técnicas de golpes de estado,curzio malaparte,não ficção,9786559572281
+lion rampant,robert woollcombe,não ficção,873631405
+introdução à ciência política,darcy azambuja,não ficção,9788525002570
+diálogos da liberdade,"david hume, adam smith",não ficção,9786550523107
+charlie oscar tango,"eduardo maia betini, fabio tomazi",não ficção,9788527410649
+1117 o ano que a civilização entrou em colapso,eric h. cline,não ficção,9786559573561
+with the old breed,eugene b. sledge,não ficção,9780891419198
+a corrupçao da inteligência,flavio gordon,não ficção,9788501110824
+Data Science para Negócios,"foster provost, tom fawcett",não ficção,9788576089728
+o caminho da servidão,friedrich a. hayek,não ficção,9788562816024
+da ditadura à democracia,gene sharp,não ficção,9786587138244
+uma breve história do mundo,geoffrey blainey,não ficção,9788539507672
+uma breve história do século xx,geoffrey blainey,não ficção,9788576765578
+o saber dos antigos,giovanni reale,não ficção,9788515019304
+Passaporte 2030,guilherme fiuza,não ficção,9786559571864
+Os 7 poderes: O Brasil no século XXI’,luiz philippe de orleans e bragança,não ficção,9786550522155
+democracia o deus que falhou,hans-hermann hoppe,não ficção,9788581190792
+walden and civil disobedience,henry david thoreau,não ficção,9781435151543
+1932 a guerra de são paulo,irany paraná do brasil,não ficção,8589909212
+1932 São paulo em armas,joão paulo martino,não ficção,0
+as ideias conservadoras,joão pereira coutinho,não ficção,9788565339254
+O investidor de bom senso,john c. bogle,não ficção,9788543110110
+12 regras para a vida,jordan b. peterson,não ficção,9788550802756
+a rebelião das massas,josé ortega y gasset,não ficção,9788567394824
+Dias de inferno na síria,klester cavalcanti,não ficção,9788582401224
+a cultura importa,Rober Scruton,não ficção,9786550521851
+guia politicamente incorreto da história do brasil,leandro narloch,não ficção,9788562936067
+guia politicamente incorreto da economia brasileira,leandro narloch,não ficção,9788544103456
+guia politicamente incorreto da história do mundo,leandro narloch,não ficção,9788544102817
+guia politicamente incorreto da política brasileira,leandro narloch,não ficção,9788544107560
+guia politicamente incorreto guia dos guias,leandro narloch,não ficção,9788544102770
+As 6 lições,ludwig von mises,não ficção,9788593751257
+guia politicamente incorreto da filosofia,luiz felipe pondé,não ficção,9788580444384
+a libertadora,luiz philippe de orleans e bragança,não ficção,9786586029772
+império de verdades,luiz philippe de orleans e bragança,não ficção,9786586029901
+por que o brasil é um país atrasado?,luiz philippe de orleans e bragança,não ficção,9788581638645
+guerra secreta,mark mazzeti,não ficção,9788501106476
+sqpr,mary beard,não ficção,9788542224788
+brasil insurgente,mércio gomes,não ficção,9788595072701
+ensaios,michel de montaigne,não ficção,9788573266504
+uma nova constituição para o brasil,modesto carvalhosa,não ficção,9786586029239
+do espírito das leis,montesquieu,não ficção,9788520925898
+aristóteles para todos,mortimer j. adler,não ficção,9786551450129
+dez erros filosóficos,mortimer j. adler,não ficção,9786587138220
+guerra cultural na prática,múltiplos autores,não ficção,9786559574162
+anatomia do estado,murray n. rothbard,não ficção,9788593751493
+Antifrágil,nassim nicholas taleb,não ficção,9788576846130
+arriscando a própria pele,nassim nicholas taleb,não ficção,9788547000707
+o príncipe,nicolau maquiavel,não ficção,9788578272555
+estudos de estratégia,obino larcerda álvares,não ficção,0
+a filosofia e seu inverso,olavo de carvalho,não ficção,9788562910067
+a longa marcha da vaca para o brejo,olavo de carvalho,não ficção,9788595070769
+a nova era e a revolução cultural,olavo de carvalho,não ficção,9788567394268
+O Essencial de Olavo de Carvalho,olavo de carvalho,não ficção,9788595074200
+o foro de são paulo,olavo de carvalho,não ficção,9788595071216
+o imbecil coletivo,olavo de carvalho,não ficção,9786587138695
+o jardim das aflições,olavo de carvalho,não ficção,9788567394510
+os eua e a nova ordem mundial,"olavo de carvalho, aleksandr dugin",não ficção,9788595071209
+Os intelectuais,paul johnson,não ficção,9786556409832
+lógica socrática,peter kreeft,não ficção,9788594090553
+fim dos tempos,peter turchin,não ficção,9788595072763
+a república,platão,não ficção,8513009091
+o banquete,platão,não ficção,9788595072084
+as ideias têm consequências,richard m. weaver,não ficção,9788580330793
+as armas da persuação,robert b. cialdini,não ficção,9788575428092
+a mente trágica,robert d. kaplan,não ficção,9786559572700
+33 estratégias de guerra,robert greene,não ficção,9788532528728
+48 leis do poder,robert greene,não ficção,9788532510488
+as leis da natureza humana,robert greene,não ficção,9786555353686
+jogando para ganhar,roberto motta,não ficção,9788593751325
+esquerda caviar,rodrigo constantino,não ficção,9786550521370
+os arquitetos das américas,rodrigo saraiva marinho,não ficção,9786550523169
+o choque de civilizações,samuel p. huntington,não ficção,9788573021301
+confissões de santo agostinho,santo agostinho,não ficção,9786584956391
+guerra,ian morris,não ficção,9788544102565
+sobre a brevidade da vida,sêneca,não ficção,9788525415127
+A essência da Estratégia,"steve shipside, tim phillips, karen Mccreadie",não ficção,9788535263411
+a arte da guerra,sun tzu,não ficção,9788525426642
+história concisa dos estados unidos da américa,susan-mary grant,não ficção,9788572838832
+nossa cultura ou o que restou dela,theodore dalrymple,não ficção,9788580331639
+partido persuasão,victor palandi,não ficção,9788547106348
+em busca de sentido,viktor e. frankl,não ficção,9788532606266
+as ideias e mentes mais brilhantes de todos os tempos,will durant,não ficção,9786587408149
+sapiens uma breve história da humanidade,yuval noah harari,não ficção,9788525432186
+as maiores guerras da história,joseph cummins,não ficção,9788522014026
+nosso homem em havana,graham greene,não ficção,9788574025032
+a traição invisível,vladimir prtrilḱ,não ficção,9786587138817
+esquerda e direita,murray n. rothbard,não ficção,9786550520038
+devocional diário,billy graham,não ficção,9786586078237
+etica a nicomaco,aristóteles,não ficção,9786559102310
