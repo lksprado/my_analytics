@@ -349,39 +349,39 @@ models:
       - name: home_score
         description: "Gols do time mandante."
         meta:
-          source_column: "homeScore"
+          source_column: "homeTeam.score"
       - name: home_team_id
         description: "Identificador do time mandante."
         meta:
-          source_column: "homeTeamId"
+          source_column: "homeTeam.id"
       - name: game_state_id
-        description: "Código do estado do jogo (1 agendado; 6 e 7 já disputados, 7 = encerrado oficialmente)."
+        description: "Código do estado do jogo, traduzido de gameState (1 FUT agendado, 2 PRE, 3 LIVE, 4 CRIT, 6 FINAL disputado, 7 OFF encerrado oficialmente)."
         meta:
-          source_column: "gameStateId"
+          source_column: "gameState"
       - name: visiting_score
         description: "Gols do time visitante."
         meta:
-          source_column: "visitingScore"
+          source_column: "awayTeam.score"
       - name: visiting_team_id
         description: "Identificador do time visitante."
         meta:
-          source_column: "visitingTeamId"
+          source_column: "awayTeam.id"
       - name: game_start_timestamp_et
         description: "Início do jogo no horário do leste dos EUA."
         meta:
-          source_column: "easternStartTime"
+          source_column: "startTimeUTC"
       - name: game_schedule_state_id
         description: "Código da situação do jogo no calendário (1 = agendado normalmente)."
         meta:
-          source_column: "gameScheduleStateId"
+          source_column: "gameScheduleState"
       - name: game_number
-        description: "Número do jogo na temporada."
+        description: "Número do jogo na temporada (últimos 4 dígitos do game_id)."
         meta:
-          source_column: "gameNumber"
+          source_column: "id"
       - name: period
         description: "Último período disputado (4+ prorrogações/shootout); nulo em jogo futuro."
         meta:
-          source_column: "period"
+          source_column: "periodDescriptor.number"
       - name: game_type_name
         description: "Tipo de jogo (preseason, regular, playoffs)."
         meta:
@@ -393,7 +393,7 @@ models:
       - name: has_happened_by_status
         description: "Indica se o jogo está encerrado pelo status."
         meta:
-          source_column: "gameStateId"
+          source_column: "gameState"
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 

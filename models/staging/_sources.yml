@@ -18,16 +18,18 @@ sources:
   - name: nhl
     schema: raw_nhl
     tables:
+      - name: nhl_raw_all_games_schedule
+        description: "Agenda de cada time por temporada (api-web club-schedule-season): jogos realizados e agendados, um registro por time. Atualizar diariamente."
       - name: nhl_raw_all_games_summary
-        description: "Resumo de todos os jogos que já ocorreram e os agendados. Atualizar diariamente."
+        description: "Congelada: o endpoint de stats deixou de listar jogos. Substituída por nhl_raw_all_games_schedule."
       - name: nhl_raw_all_seasons_id
         description: "Lista com todas as temporadas."
       - name: nhl_raw_all_games_details
-        description: "Detalhe dos jogos que já ocorreram. Atualizar diariamente, cruzando com nhl_raw_all_games_summary."
+        description: "Detalhe dos jogos que já ocorreram. Atualizar diariamente, cruzando com nhl_raw_all_games_schedule."
       - name: nhl_raw_all_teams_id
         description: "Dimensão de todos os times que já existiram. Atualizar anualmente."
       - name: nhl_raw_all_games_summary_details
-        description: "Estatísticas dos jogos que já ocorreram. Atualizar diariamente, cruzando com nhl_raw_all_games_summary."
+        description: "Estatísticas dos jogos que já ocorreram. Atualizar diariamente, cruzando com nhl_raw_all_games_schedule."
       - name: nhl_raw_all_club_stats
         description: "Estatísticas dos jogadores por time e temporadas. Atualizar diariamente."
       - name: nhl_raw_all_players
@@ -35,7 +37,7 @@ sources:
       - name: nhl_raw_all_player_game_log
         description: "Estatísticas dos jogadores por jogo. Atualizar diariamente."
       - name: nhl_raw_all_play_by_play
-        description: "Todos eventos de um jogo. Atualizar diariamente, cruzando com nhl_raw_all_games_summary."
+        description: "Todos eventos de um jogo. Atualizar diariamente, cruzando com nhl_raw_all_games_schedule."
 
   - name: hockeyfights
     schema: raw_hockeyfights
