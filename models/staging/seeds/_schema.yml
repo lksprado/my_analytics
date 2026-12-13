@@ -163,3 +163,25 @@ models:
         description: "Descrição do evento, em maiúsculas."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_biblioteca
+    description: "Livros da biblioteca pessoal, uma linha por livro."
+    columns:
+      - name: name
+        description: "Título do livro, em minúsculas e sem acento."
+        meta:
+          source_column: "livros"
+      - name: author
+        description: "Autor do livro, em minúsculas e sem acento."
+        meta:
+          source_column: "autor"
+      - name: type
+        description: "Gênero do livro (ficcao, nao ficcao)."
+        meta:
+          source_column: "tipo"
+      - name: isbn
+        description: "ISBN da edição (10 ou 13 dígitos); nulo quando não cadastrado."
+        meta:
+          source_column: "isbn"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
