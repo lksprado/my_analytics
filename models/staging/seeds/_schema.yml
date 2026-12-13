@@ -179,6 +179,10 @@ models:
         description: "Gênero do livro (ficcao, nao ficcao)."
         meta:
           source_column: "tipo"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ficcao", "nao ficcao"]
       - name: isbn
         description: "ISBN da edição (10 ou 13 dígitos); nulo quando não cadastrado."
         meta:
