@@ -58,6 +58,9 @@ seeds:
         data_vencimento: date
     seed_investimentos_faltantes_titular: *investimentos_faltantes
     seed_investimentos_faltantes_titular: *investimentos_faltantes
+    seed_biblioteca:
+      +column_types:
+        isbn: text
 
 on-run-end:
 - "{{ cleanup_orphans_camadas(dry_run=false) }}"
