@@ -183,16 +183,24 @@ models:
           - accepted_values:
               arguments:
                 values: ["ficcao", "nao ficcao"]
-      - name: original_name
-        description: "Título do livro como cadastrado, com acento."
+      - name: category
+        description: "Categoria do livro na biblioteca (ex.: contos, poesia e epica), em minúsculas e sem acento."
         meta:
-          source_column: "livros"
-      - name: original_author
-        description: "Autor do livro como cadastrado, com acento."
+          source_column: "categoria"
+      - name: subcategory
+        description: "Subcategoria do livro na biblioteca (ex.: guerra, literaria), em minúsculas e sem acento."
         meta:
-          source_column: "autor"
+          source_column: "subcategoria"
+      - name: original_language
+        description: "Idioma em que a obra foi escrita, em minúsculas e sem acento."
+        meta:
+          source_column: "lingua_original"
+      - name: author_country
+        description: "País do autor, em minúsculas e sem acento."
+        meta:
+          source_column: "pais_autor"
       - name: isbn
-        description: "ISBN da edição (10 ou 13 dígitos); nulo quando não cadastrado."
+        description: "ISBN da edição (10 ou 13 dígitos); 0 quando não cadastrado."
         meta:
           source_column: "isbn"
       - name: model_run_at
