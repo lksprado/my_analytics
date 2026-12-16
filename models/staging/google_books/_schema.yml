@@ -10,6 +10,10 @@ models:
               - seed_name
               - seed_author
     columns:
+      - name: isbn
+        description: "ISBN do volume; ISBN-13 quando existe, senão ISBN-10."
+        meta:
+          source_column: "isbn_13"
       - name: seed_name
         description: "Título do livro na seed_biblioteca, em minúsculas e sem acento."
         meta:
@@ -38,19 +42,19 @@ models:
         data_tests:
           - not_null
       - name: title
-        description: "Título do volume."
+        description: "Título do volume; em minúsculas e sem acento."
         meta:
           source_column: "title"
       - name: subtitle
-        description: "Subtítulo do volume."
+        description: "Subtítulo do volume; em minúsculas e sem acento."
         meta:
           source_column: "subtitle"
       - name: authors
-        description: "Autores do volume, separados por vírgula."
+        description: "Autores do volume, separados por vírgula; em minúsculas e sem acento."
         meta:
           source_column: "authors"
       - name: publisher
-        description: "Editora do volume."
+        description: "Editora do volume; em minúsculas e sem acento."
         meta:
           source_column: "publisher"
       - name: published_year
@@ -66,7 +70,7 @@ models:
         meta:
           source_column: "page_count"
       - name: categories
-        description: "Categorias do Google Books, em inglês (Fiction, History etc.)."
+        description: "Categorias do Google Books, em inglês (fiction, history etc.); em minúsculas e sem acento."
         meta:
           source_column: "categories"
       - name: language
@@ -82,7 +86,7 @@ models:
         meta:
           source_column: "isbn_13"
       - name: description
-        description: "Descrição do volume."
+        description: "Descrição do volume; em minúsculas e sem acento."
         meta:
           source_column: "description"
       - name: thumbnail_url

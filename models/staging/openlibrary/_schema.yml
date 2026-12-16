@@ -4,7 +4,7 @@ models:
   - name: stg_openlibrary_livros
     description: "Edição da Open Library encontrada para cada ISBN da seed_biblioteca, uma linha por ISBN consultado."
     columns:
-      - name: isbn_consultado
+      - name: isbn
         description: "ISBN da seed_biblioteca usado na consulta."
         meta:
           source_column: "isbn_consultado"
@@ -16,27 +16,27 @@ models:
         meta:
           source_column: "openlibrary_id"
       - name: title
-        description: "Título da edição."
+        description: "Título da edição; em minúsculas e sem acento."
         meta:
           source_column: "title"
       - name: subtitle
-        description: "Subtítulo da edição."
+        description: "Subtítulo da edição; em minúsculas e sem acento."
         meta:
           source_column: "subtitle"
       - name: by_statement
-        description: "Indicação de responsabilidade como impressa na obra."
+        description: "Indicação de responsabilidade como impressa na obra; em minúsculas e sem acento."
         meta:
           source_column: "by_statement"
       - name: authors
-        description: "Autores ligados à obra, separados por vírgula; pode trazer variantes do mesmo nome."
+        description: "Autores ligados à obra, separados por vírgula; pode trazer variantes do mesmo nome; em minúsculas e sem acento."
         meta:
           source_column: "authors"
       - name: publishers
-        description: "Editoras da edição, separadas por vírgula."
+        description: "Editoras da edição, separadas por vírgula; em minúsculas e sem acento."
         meta:
           source_column: "publishers"
       - name: publish_places
-        description: "Locais de publicação, separados por vírgula."
+        description: "Locais de publicação, separados por vírgula; em minúsculas e sem acento."
         meta:
           source_column: "publish_places"
       - name: publish_date
@@ -52,11 +52,11 @@ models:
         meta:
           source_column: "number_of_pages"
       - name: pagination
-        description: "Paginação como informada (ex.: 126p.)."
+        description: "Paginação como informada (ex.: 126p.); em minúsculas e sem acento."
         meta:
           source_column: "pagination"
       - name: subjects
-        description: "Assuntos da obra, separados por vírgula, em vários idiomas."
+        description: "Assuntos da obra, separados por vírgula, em vários idiomas; em minúsculas e sem acento."
         meta:
           source_column: "subjects"
       - name: isbn_10
@@ -80,7 +80,7 @@ models:
         meta:
           source_column: "dewey_decimal_class"
       - name: notes
-        description: "Notas bibliográficas da edição."
+        description: "Notas bibliográficas da edição; em minúsculas e sem acento."
         meta:
           source_column: "notes"
       - name: cover_url
