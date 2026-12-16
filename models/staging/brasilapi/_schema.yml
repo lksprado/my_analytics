@@ -4,39 +4,35 @@ models:
   - name: stg_brasilapi_livros
     description: "Edição da BrasilAPI ISBN encontrada para cada ISBN da seed_biblioteca, uma linha por ISBN consultado."
     columns:
-      - name: isbn_consultado
-        description: "ISBN da seed_biblioteca usado na consulta."
-        meta:
-          source_column: "isbn_consultado"
-        data_tests:
-          - unique
-          - not_null
       - name: isbn
         description: "ISBN devolvido pela fonte (10 ou 13 dígitos)."
         meta:
           source_column: "isbn"
+        data_tests:
+          - unique
+          - not_null
       - name: provider
         description: "Provedor que respondeu (cbl, open-library)."
         meta:
           source_column: "provider"
       - name: title
-        description: "Título da edição; a CBL às vezes devolve em maiúsculas."
+        description: "Título da edição; em minúsculas e sem acento."
         meta:
           source_column: "title"
       - name: subtitle
-        description: "Subtítulo da edição."
+        description: "Subtítulo da edição; em minúsculas e sem acento."
         meta:
           source_column: "subtitle"
       - name: authors
-        description: "Autores, tradutores e demais contribuidores, separados por vírgula."
+        description: "Autores, tradutores e demais contribuidores, separados por vírgula; em minúsculas e sem acento."
         meta:
           source_column: "authors"
       - name: publisher
-        description: "Editora da edição."
+        description: "Editora da edição; em minúsculas e sem acento."
         meta:
           source_column: "publisher"
       - name: location
-        description: "Cidade e UF de publicação."
+        description: "Cidade e UF de publicação; em minúsculas e sem acento."
         meta:
           source_column: "location"
       - name: year
@@ -56,11 +52,11 @@ models:
               arguments:
                 values: ["physical", "digital"]
       - name: synopsis
-        description: "Sinopse da edição."
+        description: "Sinopse da edição; em minúsculas e sem acento."
         meta:
           source_column: "synopsis"
       - name: subjects
-        description: "Assuntos em português, separados por vírgula ou ponto e vírgula."
+        description: "Assuntos em português, separados por vírgula ou ponto e vírgula; em minúsculas e sem acento."
         meta:
           source_column: "subjects"
       - name: width

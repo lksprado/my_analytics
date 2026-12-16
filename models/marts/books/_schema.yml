@@ -130,20 +130,15 @@ models:
           - not_null
       - name: type
         description: "Gênero do livro (ficcao, nao ficcao)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["ficcao", "nao ficcao"]
       - name: isbn
-        description: "ISBN cadastrado na biblioteca (10 ou 13 dígitos)."
+        description: "ISBN cadastrado na biblioteca (10 ou 13 dígitos); 0 quando não cadastrado."
       - name: isbn_13
         description: "ISBN-13 do exemplar."
-      - name: title
-        description: "Título do livro, com acento."
-        data_tests:
-          - not_null
-      - name: subtitle
-        description: "Subtítulo do livro."
-      - name: authors
-        description: "Autores do livro, separados por vírgula; pode incluir tradutores."
-        data_tests:
-          - not_null
       - name: publisher
         description: "Editora do exemplar."
       - name: publish_year
@@ -152,47 +147,27 @@ models:
         description: "Local de publicação do exemplar."
       - name: page_count
         description: "Número de páginas do exemplar."
-      - name: registered_format
-        description: "Formato com que o ISBN foi registrado na CBL (physical, digital)."
-      - name: width_cm
-        description: "Largura do livro, em cm."
-      - name: height_cm
-        description: "Altura do livro, em cm."
       - name: language
-        description: "Idioma do livro, código ISO de 2 letras."
+        description: "Idioma do exemplar, código ISO de 2 letras."
       - name: description
         description: "Descrição ou sinopse do livro."
-      - name: categories
-        description: "Categorias do Google Books, em inglês."
-      - name: subjects
-        description: "Assuntos do livro."
-      - name: dewey_decimal_class
-        description: "Classificação Decimal de Dewey."
-      - name: lc_classification
-        description: "Classificação da Library of Congress."
-      - name: oclc
-        description: "Números OCLC (WorldCat)."
+      - name: original_language
+        description: "Idioma em que a obra foi escrita, em minúsculas e sem acento."
+      - name: author_country
+        description: "País do autor, em minúsculas e sem acento."
+      - name: category
+        description: "Categoria do livro; da biblioteca quando is_category_seed, senão das fontes."
+      - name: subcategory
+        description: "Subcategoria do livro; da biblioteca quando is_subcategory_seed, senão das fontes."
+      - name: is_category_seed
+        description: "True se a categoria foi cadastrada na biblioteca."
+        data_tests:
+          - not_null
+      - name: is_subcategory_seed
+        description: "True se a subcategoria foi cadastrada na biblioteca."
+        data_tests:
+          - not_null
       - name: cover_url
         description: "URL da capa."
-      - name: openlibrary_url
-        description: "Link da edição na Open Library."
-      - name: google_books_url
-        description: "Link do volume no Google Books."
-      - name: openlibrary_id
-        description: "Id da edição na Open Library."
-      - name: google_book_id
-        description: "Id do volume no Google Books."
-      - name: google_books_search
-        description: "Busca que achou o volume no Google Books (isbn, titulo, autor, sobrenome)."
-      - name: is_google_books_same_edition
-        description: "True se o volume do Google Books é a mesma edição do exemplar."
-      - name: has_openlibrary
-        description: "True se a Open Library achou o livro."
-      - name: has_brasilapi
-        description: "True se a BrasilAPI achou o livro."
-      - name: has_google_books
-        description: "True se o Google Books achou o livro."
-      - name: source_count
-        description: "Quantas das três fontes acharam o livro (0 a 3)."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
