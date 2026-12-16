@@ -229,3 +229,17 @@ sources:
     tables:
       - name: livros
         description: "Edição encontrada para cada ISBN da seed_biblioteca."
+
+  - name: tse
+    description: "Prestações de contas eleitorais do portal de dados abertos do TSE (https://dadosabertos.tse.jus.br), carregadas por arquivo e sem unificar os leiautes de cada época."
+    schema: raw_tse
+    loaded_at_field: loaded_at_utc
+    tables:
+      - name: receitas_candidatos
+        description: "Receitas declaradas por candidatos, 2002 em diante."
+      - name: receitas_comites
+        description: "Receitas declaradas por comitês financeiros, 2002 a 2014."
+      - name: receitas_partidos
+        description: "Receitas declaradas por direções partidárias (2010-2016) e órgãos partidários (2018 em diante)."
+      - name: receitas_doador_originario
+        description: "Doador originário das receitas de candidatos e órgãos partidários, 2018 em diante."
