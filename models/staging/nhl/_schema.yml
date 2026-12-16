@@ -325,7 +325,7 @@ models:
         description: "Início do dbt run que materializou o modelo."
 
   - name: stg_all_games_summary
-    description: "Resumo dos jogos da NHL, incluindo placar, times, status do jogo e informações de calendário."
+    description: "Resumo dos jogos da NHL, incluindo placar, times, status do jogo e informações de calendário. Agenda do api-web (nhl_raw_all_games_schedule) e, para os jogos fora dela, o histórico congelado da API de stats (nhl_raw_all_games_summary, colunas homeScore, gameStateId etc.)."
     columns:
       - name: game_id
         description: "Identificador único do jogo na NHL."
