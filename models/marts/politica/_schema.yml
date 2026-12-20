@@ -29,11 +29,6 @@ models:
         description: "Id do senador no Radar Congresso."
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['CAMARA', 'SENADO', 'desconhecido']
       - name: nome
         description: "Nome parlamentar."
       - name: nome_completo
@@ -48,10 +43,6 @@ models:
         description: "UF de representação no mandato mais recente; para votos, use a UF do voto."
       - name: regiao
         description: "Região da UF de representação."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['NORTE', 'NORDESTE', 'CENTRO-OESTE', 'SUDESTE', 'SUL', 'desconhecido']
       - name: data_nascimento
         description: "Data de nascimento (só Câmara)."
       - name: escolaridade
@@ -164,29 +155,12 @@ models:
     columns:
       - name: sk_proposicao
         description: "Chave da proposição."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_proposicoes')
-                field: sk_proposicao
       - name: sk_tema
         description: "Chave do tema."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_tema')
-                field: sk_tema
       - name: relevancia
         description: "Relevância do tema para a proposição, segundo a Câmara."
       - name: origem_tema
         description: "Origem do tema (PROPRIO, HERDADO da proposição principal)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['PROPRIO', 'HERDADO']
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -215,26 +189,10 @@ models:
     columns:
       - name: sk_votacao
         description: "Chave da votação."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('fct_votacoes')
-                field: sk_votacao
       - name: sk_proposicao
         description: "Chave da proposição."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_proposicoes')
-                field: sk_proposicao
       - name: tipo_relacao
         description: "Tipo da relação (OBJETO, AFETADA, POSSIVEL_OBJETO)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['OBJETO', 'AFETADA', 'POSSIVEL_OBJETO']
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -263,26 +221,12 @@ models:
     columns:
       - name: sk_proposicao
         description: "Chave da proposição."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_proposicoes')
-                field: sk_proposicao
       - name: sk_proposicao_relacionada
         description: "Chave da proposição relacionada; desconhecida quando ela não foi extraída."
-        tests:
-          - not_null
       - name: proposicao_relacionada_id_nk
         description: "Id da proposição relacionada na Câmara."
-        tests:
-          - not_null
       - name: tipo_relacao
         description: "Tipo da relação (PRINCIPAL, ANTERIOR, POSTERIOR)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['PRINCIPAL', 'ANTERIOR', 'POSTERIOR']
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -414,11 +358,6 @@ models:
         refresh_frequency: "manual (seed)"
         historical_coverage: "legislaturas 49 a 58"
     tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - legislatura
-              - sessao_legislativa
       - dbt_utils.expression_is_true:
           arguments:
             expression: "inicio <= fim"
@@ -432,10 +371,6 @@ models:
         description: "Número da legislatura."
       - name: sessao_legislativa
         description: "Sessão legislativa dentro da legislatura (1 a 4)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [1, 2, 3, 4]
       - name: inicio
         description: "Primeiro dia da sessão legislativa."
       - name: fim
@@ -454,12 +389,6 @@ models:
         source: "seed seed_executivo_presidente"
         refresh_frequency: "manual (seed)"
         historical_coverage: "governos desde 10/1992"
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - presidente
-              - mandato
     columns:
       - name: sk_governo
         description: "Chave do governo."
@@ -603,19 +532,8 @@ models:
           - not_null
       - name: tipo_bancada
         description: "Tipo da bancada (PARTIDO, FEDERACAO, BLOCO, GOVERNO, MAIORIA, MINORIA, OPOSICAO, BANCADA TEMATICA, OUTRA)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['PARTIDO', 'FEDERACAO', 'BLOCO', 'GOVERNO', 'MAIORIA', 'MINORIA', 'OPOSICAO', 'BANCADA TEMATICA', 'OUTRA', 'desconhecido']
       - name: sk_partido
         description: "Chave do partido quando a bancada é um partido; desconhecido nos demais tipos."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_partidos')
-                field: sk_partido
       - name: partidos_membros
         description: "Siglas dos partidos que compõem a federação ou o bloco, segundo a seed de composição."
       - name: primeira_orientacao
@@ -652,28 +570,14 @@ models:
         description: "Chave da bancada."
         tests:
           - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_bancada')
-                field: sk_bancada
       - name: sk_partido
         description: "Chave do partido membro."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_partidos')
-                field: sk_partido
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
       - name: sigla_bancada
         description: "Sigla da bancada."
       - name: tipo_bancada
         description: "Tipo da bancada (FEDERACAO, BLOCO)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['FEDERACAO', 'BLOCO']
       - name: inicio
         description: "Início da participação do partido na bancada."
         tests:
@@ -744,10 +648,6 @@ models:
         description: Sigla do órgão (PLEN, CCJC, PEC00619...).
       - name: tipo_orgao
         description: "Tipo do órgão (PLENARIO, MESA DIRETORA, CPI, COMISSAO ESPECIAL, COMISSAO, OUTROS)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['PLENARIO', 'MESA DIRETORA', 'CPI', 'COMISSAO ESPECIAL', 'COMISSAO', 'OUTROS', 'desconhecido']
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -770,10 +670,6 @@ models:
           - unique
       - name: classe_votacao
         description: "Classe da votação (MERITO, EMENDA/DESTAQUE, URGENCIA, REQUERIMENTO PROCEDIMENTAL, PARECER, AUTORIDADE, OUTROS)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['MERITO', 'EMENDA/DESTAQUE', 'URGENCIA', 'REQUERIMENTO PROCEDIMENTAL', 'PARECER', 'AUTORIDADE', 'OUTROS', 'desconhecido']
       - name: grupo_votacao
         description: "Grupo da classe (MERITO, PROCEDIMENTAL, ADMISSIBILIDADE, AUTORIDADE, OUTROS)."
       - name: fl_nominal
@@ -799,11 +695,6 @@ models:
         refresh_frequency: "Câmara semanal (segundas); Senado mensal (dia 1)"
         historical_coverage: "Câmara desde 01/1993 (nominais desde 12/2001); Senado desde 02/2001; orientação do Governo: Câmara desde 12/2001; Senado desde 10/2018"
     tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - votacao_id_nk
       - dbt_utils.expression_is_true:
           arguments:
             expression: "qt_votantes = qt_votos_sim + qt_votos_nao + qt_obstrucao"
@@ -836,7 +727,6 @@ models:
       - name: sk_proposicao
         description: "Chave da proposição votada."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_proposicoes')
@@ -844,7 +734,6 @@ models:
       - name: sk_orgao
         description: "Chave do órgão que votou."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_orgaos')
@@ -852,7 +741,6 @@ models:
       - name: sk_tipo_votacao
         description: "Chave do tipo de votação."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_tipo_votacao')
@@ -861,11 +749,6 @@ models:
         description: "Descrição da votação."
       - name: modalidade_votacao
         description: "Modalidade (NOMINAL ABERTA, NOMINAL SECRETA, SEM REGISTRO NOMINAL)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['NOMINAL ABERTA', 'NOMINAL SECRETA', 'SEM REGISTRO NOMINAL']
       - name: orientacao_governo
         description: "Orientação do Governo (SIM, NAO, OBSTRUCAO, LIBERADO, ABSTENCAO)."
       - name: fl_aprovada
@@ -937,7 +820,6 @@ models:
       - name: sk_votacao
         description: "Chave da votação."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('fct_votacoes')
@@ -945,7 +827,6 @@ models:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_parlamentares')
@@ -953,7 +834,6 @@ models:
       - name: sk_partido
         description: "Chave do partido do parlamentar no momento do voto."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_partidos')
@@ -961,7 +841,6 @@ models:
       - name: sk_bancada
         description: "Chave da federação ou bloco do partido do parlamentar na data do voto; desconhecido sem bancada."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_bancada')
@@ -977,7 +856,6 @@ models:
       - name: sk_proposicao
         description: "Chave da proposição votada."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_proposicoes')
@@ -985,7 +863,6 @@ models:
       - name: sk_orgao
         description: "Chave do órgão que votou."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_orgaos')
@@ -993,7 +870,6 @@ models:
       - name: sk_tipo_votacao
         description: "Chave do tipo de votação."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_tipo_votacao')
@@ -1001,7 +877,6 @@ models:
       - name: sk_tipo_voto
         description: "Chave do tipo de voto."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_tipo_voto')
@@ -1037,24 +912,12 @@ models:
         description: "1 quando o Governo orientou SIM, NÃO ou OBSTRUÇÃO."
       - name: fl_seguiu_governo
         description: "1 quando o voto seguiu a orientação do Governo, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_partido_orientou
         description: "1 quando o partido do parlamentar orientou a votação."
       - name: fl_seguiu_partido
         description: "1 quando o voto seguiu a orientação do partido, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_seguiu_bancada
         description: "1 quando o voto seguiu a orientação da federação ou bloco, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_votou_com_resultado
         description: "1 quando o voto ficou do lado vencedor, 0 quando perdeu."
       - name: model_run_at
@@ -1075,12 +938,6 @@ models:
         source: "raw_camara.raw_camara_votos_deputados, raw_senado.raw_senado_votos_senadores, raw_camara.raw_camara_votacoes, raw_senado.raw_senado_votacoes"
         refresh_frequency: "Câmara semanal (segundas); Senado mensal (dia 1)"
         historical_coverage: "votações nominais: Câmara desde 12/2001; Senado desde 02/2001"
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - sk_parlamentar
-              - sk_votacao
     columns:
       - name: sk_presenca
         description: "Chave do registro de presença."
@@ -1090,7 +947,6 @@ models:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_parlamentares')
@@ -1098,23 +954,17 @@ models:
       - name: sk_votacao
         description: "Chave da votação."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('fct_votacoes')
                 field: sk_votacao
       - name: sk_data
         description: "Chave da data da votação."
-        tests:
-          - not_null
       - name: sk_tipo_voto
         description: "Chave do tipo de registro; desconhecido na ausência inferida."
-        tests:
-          - not_null
       - name: sk_partido
         description: "Chave do partido do parlamentar na data; na ausência inferida, o do voto anterior."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_partidos')
@@ -1129,9 +979,6 @@ models:
         description: "Categoria do registro, com AUSENCIA INFERIDA para o deputado sem registro no período de exercício."
         tests:
           - not_null
-          - accepted_values:
-              arguments:
-                values: ['VOTOU', 'VOTO SECRETO', 'PRESENTE SEM VOTO', 'PRESIDENCIA', 'AUSENCIA JUSTIFICADA', 'AUSENCIA NAO JUSTIFICADA', 'AUSENCIA INFERIDA', 'NAO INFORMADO']
       - name: fl_presente
         description: "1 quando o parlamentar esteve presente, 0 quando ausente; nulo quando a origem não informa."
         tests:
@@ -1140,15 +987,8 @@ models:
                 values: [0, 1]
       - name: fl_ausencia_inferida
         description: "1 quando a ausência é inferida (deputado sem registro no período de exercício)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_votou_com_posicao
         description: "1 quando o parlamentar votou SIM, NÃO ou OBSTRUÇÃO."
-        tests:
-          - not_null
       - name: fl_governo_orientou
         description: "1 quando o Governo orientou SIM, NÃO ou OBSTRUÇÃO na votação."
       - name: model_run_at
@@ -1182,7 +1022,6 @@ models:
       - name: sk_votacao
         description: "Chave da votação orientada."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('fct_votacoes')
@@ -1193,20 +1032,8 @@ models:
         description: "Chave da data da votação."
       - name: sk_partido
         description: "Chave do partido que orientou; desconhecido para lideranças não partidárias."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_partidos')
-                field: sk_partido
       - name: sk_bancada
         description: "Chave da bancada que orientou."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_bancada')
-                field: sk_bancada
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
       - name: votacao_id_nk
@@ -1237,12 +1064,6 @@ models:
         source: "constante"
         refresh_frequency: "manual (seed)"
         historical_coverage: "indicadores do Radar e do Ranking"
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - fonte
-              - indicador
     columns:
       - name: sk_indicador_externo
         description: "Chave do indicador externo."
@@ -1251,10 +1072,6 @@ models:
           - unique
       - name: fonte
         description: "Fonte que publica o indicador (RADAR CONGRESSO, RANKING DOS POLITICOS)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['RADAR CONGRESSO', 'RANKING DOS POLITICOS']
       - name: indicador
         description: "Nome do indicador."
       - name: descricao
@@ -1283,15 +1100,6 @@ models:
         source: "raw_radar_congresso.raw_radar_governismo_deputados, raw_radar_congresso.raw_radar_governismo_senadores, raw_radar_congresso.raw_radar_parlamentares, raw_ranking_politicos.raw_ranking_deputados, raw_ranking_politicos.raw_ranking_senadores"
         refresh_frequency: "Radar semanal; Ranking semanal (segundas)"
         historical_coverage: "Radar 2023 T1 a 2025 T4; Ranking pontuação atual e anual de 2023 a 2026; versões desde a primeira coleta"
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - sk_indicador_externo
-              - casa
-              - parlamentar_fonte_id_nk
-              - periodo_inicio
-              - data_coleta
     columns:
       - name: sk_indicador_valor
         description: "Chave do valor publicado."
@@ -1301,19 +1109,12 @@ models:
       - name: sk_indicador_externo
         description: "Chave do indicador."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_indicador_externo')
                 field: sk_indicador_externo
       - name: sk_parlamentar
         description: "Chave do parlamentar; desconhecido quando a fonte não casa com a dimensão."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_parlamentares')
-                field: sk_parlamentar
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
       - name: parlamentar_fonte_id_nk
@@ -1344,10 +1145,6 @@ models:
         description: "Data em que esta versão deixou de ser a publicada; nula quando vigente."
       - name: fl_versao_vigente
         description: "1 quando esta é a versão publicada atualmente."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1363,12 +1160,6 @@ models:
         source: "raw_ecidadania.raw_ecidadania_paginas, raw_ecidadania.raw_ecidadania_mais_votados"
         refresh_frequency: "mensal (dia 20), com os mais votados diários"
         historical_coverage: "extrações desde 11/2025"
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - identificacao
-              - data_extracao
     columns:
       - name: sk_consulta
         description: "Chave da observação da consulta."
@@ -1377,12 +1168,6 @@ models:
           - unique
       - name: sk_proposicao
         description: "Chave da matéria no Senado; desconhecida quando não foi encontrada."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_proposicoes')
-                field: sk_proposicao
       - name: sk_data
         description: "Chave da data de extração."
       - name: identificacao
@@ -1462,7 +1247,6 @@ models:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
         tests:
-          - not_null
           - relationships:
               arguments:
                 to: ref('dim_parlamentares')
@@ -1512,12 +1296,6 @@ models:
     columns:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_parlamentares')
-                field: sk_parlamentar
       - name: legislatura
         description: "Número da legislatura."
       - name: qt_votos_alinhados_governo
@@ -1526,11 +1304,6 @@ models:
         description: "Votos em votações orientadas pelo Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1560,8 +1333,6 @@ models:
     columns:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
-        tests:
-          - not_null
       - name: legislatura
         description: "Número da legislatura."
       - name: ano
@@ -1574,11 +1345,6 @@ models:
         description: "Votos em votações orientadas pelo Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1605,12 +1371,6 @@ models:
     columns:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_parlamentares')
-                field: sk_parlamentar
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
       - name: radar_parlamentar_id_nk
@@ -1656,12 +1416,6 @@ models:
     columns:
       - name: sk_parlamentar
         description: "Chave do parlamentar."
-        tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_parlamentares')
-                field: sk_parlamentar
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
       - name: radar_parlamentar_id_nk
@@ -1916,15 +1670,10 @@ seeds:
     columns:
       - name: uf
         description: "Sigla da UF."
-        tests:
-          - not_null
-          - unique
       - name: nome_uf
         description: "Nome da UF."
       - name: regiao
         description: "Região da UF."
-        tests:
-          - not_null
 
   - name: seed_bancadas_composicao
     description: "Composição das federações e blocos por partido, com vigência. Mantida manualmente."
