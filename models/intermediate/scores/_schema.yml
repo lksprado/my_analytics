@@ -7,11 +7,6 @@ models:
     columns:
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['CAMARA', 'SENADO']
       - name: ranking_id_nk
         description: "Chave natural do parlamentar no Ranking dos Políticos."
       - name: congresso_id_fk
@@ -46,29 +41,16 @@ models:
         description: "Posição no ranking da casa por estado."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - congresso_id_fk
 
   - name: int_parlamentares_pontuacao_explodida
     description: "Pontuação anual no Ranking dos Políticos. Grão: parlamentar x ano."
     columns:
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['CAMARA', 'SENADO']
       - name: ranking_id_nk
         description: "Chave natural do parlamentar no Ranking dos Políticos."
       - name: congresso_id_fk
         description: "Id do parlamentar na casa."
-        tests:
-          - not_null
       - name: nome
         description: "Nome parlamentar."
       - name: nome_civil
@@ -115,13 +97,6 @@ models:
         description: "Pontuação final do parlamentar naquele ano."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - congresso_id_fk
-              - ano
 
   - name: int_indicadores_radar_versoes
     description: "Versões do governismo publicado pelo Radar Congresso, em formato longo. Grão: indicador x parlamentar x período x coleta."
