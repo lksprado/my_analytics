@@ -48,6 +48,16 @@ The flag ignores `-s` and drops everything missing from the current branch, incl
 | `marts` | table | `fct_`, `dim_`, `bridge_` |
 | `presentation` | table | no prefix |
 
+Presentation domains follow one rule: tables you would open together to answer a question live together.
+
+| Domain | Question |
+| --- | --- |
+| `books` | What do I own, and which books are worth buying now? |
+| `groceries` | Which groceries got more expensive, and which are worth stocking up on? |
+| `energy` | How much do the solar panels generate, and how does the weather affect it? |
+| `financas` | How are the budget and the net worth doing? |
+| `politica` | How do members of Congress vote? |
+
 ## Deploy
 
 **`main` is production.** The project reaches prod Airflow when the PR is merged.

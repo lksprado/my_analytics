@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: groceries
+    description: "Histórico de preços do Atacadão, com variação e preço por kg, litro ou unidade. Grão: um produto por dia de coleta."
+    config:
+      meta:
+        grain: "um produto por dia de coleta"
+        primary_key:
+          - "product_sk"
+          - "created_date"
+        foreign_keys:
+          - "product_sk -> dim_products"
+        source: "raw_atacadao.atacadao_raw, seeds.seed_atacadao_historico"
+        refresh_frequency: "mensal (dia 28)"
+        historical_coverage: "julho de 2024 em diante; catalogo amplo so a partir de janeiro de 2026"
+    columns:
+      - name: created_date
+        description: "Data da coleta do preço."
+      - name: product_sk
+        description: "Chave do produto."
+      - name: product_name
+        description: "Nome do produto, em minúsculas e sem acentos."
+      - name: category
+        description: "Categoria do produto no site (ex.: bebidas, mercearia, limpeza)."
+      - name: brand_name
+        description: "Marca do produto."
+      - name: product_unity
+        description: "Trecho do nome do produto que informa a quantidade, ex.: '500g', '2 litros', '12 un'."
+      - name: unity_value_normalized
+        description: "Quantidade de cada unidade da embalagem, em g, ml ou un."
+      - name: unit_normalized
+        description: "Unidade de medida da embalagem (gram, kilogram, millilitre, litre, unit)."
+      - name: unity_type
+        description: "Grandeza da quantidade (weight, volume, unknown)."
+      - name: pack_units
+        description: "Unidades dentro da embalagem; 1 quando não é embalagem múltipla."
+      - name: high_price
+        description: "Preço de varejo (unidade avulsa), em R$."
+      - name: low_price
+        description: "Preço de atacado (compra em quantidade), em R$."
+      - name: measure_unit
+        description: "Medida usada em price_per_measure (kg, litre, unit)."
+      - name: price_per_measure
+        description: "Preço de varejo por kg, litro ou unidade, em R$."
+      - name: observation_order
+        description: "Ordem cronológica da observação dentro do produto, começando em 1."
+      - name: prev_price
+        description: "Preço na observação anterior do mesmo produto, em R$."
+      - name: prev_observed_at
+        description: "Data da observação anterior do mesmo produto."
+      - name: price_change
+        description: "Variação em relação à observação anterior, em R$."
+      - name: price_change_pct
+        description: "Variação em relação à observação anterior, em %."
+      - name: first_price
+        description: "Preço de varejo na primeira observação do produto, em R$."
+      - name: price_change_since_first_pct
+        description: "Variação em relação à primeira observação do produto, em %."
+      - name: min_price_before
+        description: "Menor preço observado antes desta linha, em R$."
+      - name: is_price_drop
+        description: "True se o preço caiu em relação à observação anterior."
+      - name: is_price_increase
+        description: "True se o preço subiu em relação à observação anterior."
+      - name: is_record_low
+        description: "True se o preço ficou abaixo de todo preço anterior."
+      - name: is_latest_observation
+        description: "True na observação mais recente do produto."
+      - name: is_stale_price
+        description: "True se o produto não é observado há mais de 45 dias."
+      - name: first_observed_at
+        description: "Primeira data em que o produto foi observado."
+      - name: last_observed_at
+        description: "Última data em que o produto foi observado."
+      - name: total_observations
+        description: "Quantidade de dias em que o produto foi observado."
+      - name: min_price_ever
+        description: "Menor preço já observado para o produto, em R$."
+      - name: max_price_ever
+        description: "Maior preço já observado para o produto, em R$."
+      - name: avg_price_ever
+        description: "Preço médio de todas as observações do produto, em R$."
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: groceries_opportunities
+    description: "Produtos do Atacadão com preço atual perto do mínimo histórico e abaixo da própria mediana, em ordem de prioridade. Grão: um produto."
+    config:
+      meta:
+        grain: "um produto"
+        primary_key:
+          - "product_sk"
+        foreign_keys:
+          - "product_sk -> dim_products"
+        source: "raw_atacadao.atacadao_raw, seeds.seed_atacadao_historico"
+        refresh_frequency: "mensal (dia 28)"
+        historical_coverage: "julho de 2024 em diante; catalogo amplo so a partir de janeiro de 2026"
+    columns:
+      - name: ranking
+        description: "Ordem de prioridade: faixa, depois maior economia contra a mediana."
+      - name: opportunity_tier
+        description: "Faixa da oportunidade (new low, ties the low, up to 5% above the low)."
+      - name: product_sk
+        description: "Chave do produto."
+        data_tests:
+          - unique
+      - name: product_name
+        description: "Nome do produto, em minúsculas e sem acentos."
+      - name: category
+        description: "Categoria do produto no site (ex.: bebidas, mercearia, limpeza)."
+      - name: brand_name
+        description: "Marca do produto."
+      - name: created_date
+        description: "Data da coleta do preço."
+      - name: high_price
+        description: "Preço de varejo (unidade avulsa), em R$."
+      - name: low_price
+        description: "Preço de atacado (compra em quantidade), em R$."
+      - name: measure_unit
+        description: "Medida usada em price_per_measure (kg, litre, unit)."
+      - name: price_per_measure
+        description: "Preço de varejo por kg, litro ou unidade, em R$."
+      - name: prev_price
+        description: "Preço na observação anterior do mesmo produto, em R$."
+      - name: previous_min_price
+        description: "Menor preço das observações anteriores, em R$."
+      - name: previous_median_price
+        description: "Mediana do preço nas observações anteriores, em R$."
+      - name: previous_max_price
+        description: "Maior preço das observações anteriores, em R$."
+      - name: savings_vs_median
+        description: "Quanto o preço atual está abaixo da mediana anterior, em R$."
+      - name: savings_vs_median_pct
+        description: "Quanto o preço atual está abaixo da mediana anterior, em %."
+      - name: pct_above_previous_min
+        description: "Quanto o preço atual está acima do mínimo anterior, em % (negativo em new low)."
+      - name: last_time_this_cheap
+        description: "Última data anterior com preço igual ou menor que o atual; NULL se nunca esteve tão barato."
+      - name: pct_observations_more_expensive
+        description: "% das observações anteriores com preço acima do atual."
+      - name: previous_observations
+        description: "Quantidade de observações anteriores à atual."
+      - name: first_observed_at
+        description: "Primeira data em que o produto foi observado."
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."

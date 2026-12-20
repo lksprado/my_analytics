@@ -69,36 +69,9 @@ com_janelas AS (
         price_new,
         discount,
 
-        ROW_NUMBER() OVER (
-            PARTITION BY name, author
-            ORDER BY created_date ASC
-        ) AS observation_order,
-
-        LAG(price_new) OVER (
-            PARTITION BY name, author
-            ORDER BY created_date ASC
-        ) AS prev_price,
-
-        LAG(created_date) OVER (
-            PARTITION BY name, author
-            ORDER BY created_date ASC
-        ) AS prev_observed_at,
-
-        MIN(price_new) OVER (
-            PARTITION BY name, author
-            ORDER BY created_date ASC
-            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
-        ) AS min_price_before,
-
         -- A coleta alterna ~30 destaques diários com varreduras do catálogo inteiro:
         -- ancorar em max(created_date) global enxergaria menos de 1% dos livros.
-        MAX(created_date) OVER (PARTITION BY name, author)                AS last_observed_at,
-        MIN(created_date) OVER (PARTITION BY name, author)                AS first_observed_at,
-        COUNT(*) OVER (PARTITION BY name, author)                         AS total_observations,
-        MIN(price_new) OVER (PARTITION BY name, author)                   AS min_price_ever,
-        MAX(price_new) OVER (PARTITION BY name, author)                   AS max_price_ever,
-        AVG(price_new) OVER (PARTITION BY name, author)::NUMERIC(10, 2)   AS avg_price_ever,
-        MAX(created_date) OVER ()                                         AS reference_date
+        {{ price_history_windows(['name', 'author'], 'price_new') }}
     FROM diario
 ),
 
@@ -122,26 +95,7 @@ final AS (
         max_price_ever,
         avg_price_ever,
 
-        (created_date - prev_observed_at)             AS days_since_prev_observation,
-        (price_new - prev_price)                      AS price_change,
-        (created_date = last_observed_at)             AS is_latest_observation,
-
-        COALESCE(price_new < prev_price, FALSE)       AS is_price_drop,
-        COALESCE(price_new > prev_price, FALSE)       AS is_price_increase,
-
-        COALESCE(price_new < min_price_before, FALSE) AS is_record_low,
-
-        (reference_date - last_observed_at)           AS days_since_last_observed,
-        ((reference_date - last_observed_at) > 7)     AS is_stale_price,
-
-        (price_new - min_price_ever)                  AS price_vs_min_ever,
-
-        CASE
-            WHEN min_price_ever > 0
-                THEN ROUND(100.0 * (price_new - min_price_ever) / min_price_ever, 2)
-        END                                           AS pct_above_min_ever,
-
-        (price_new <= min_price_ever)                 AS is_at_record_low,
+        {{ price_history_flags('price_new', stale_after_days=7) }},
         '{{ run_started_at }}'::TIMESTAMPTZ AS model_run_at
     FROM com_janelas
 )
