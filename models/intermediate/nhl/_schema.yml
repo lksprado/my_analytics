@@ -7,9 +7,6 @@ models:
     columns:
       - name: game_id
         description: "Identificador único do jogo na NHL."
-        tests:
-          - unique
-          - not_null
       - name: game_number
         description: "Número do jogo na temporada."
       - name: season_id
@@ -53,12 +50,6 @@ models:
 
   - name: int_team_games
     description: "Jogos concluídos espelhados por time (mandante e visitante), com estatísticas de time e resultado do ponto de vista de cada lado."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - game_id
-              - is_home
     columns:
       - name: game_id
         description: "Identificador único do jogo na NHL."
@@ -107,13 +98,6 @@ models:
 
   - name: int_team_game_periods
     description: "Gols e chutes por período espelhados por time."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - game_id
-              - period_number
-              - is_home
     columns:
       - name: game_id
         description: "Identificador único do jogo na NHL."
@@ -142,13 +126,6 @@ models:
 
   - name: int_player_games_played
     description: "Participação de jogadores por jogo a partir do boxscore (skaters e goleiros), com time, adversário e tempo de gelo em segundos. Até os anos 1920 um skater podia ir ao gol no mesmo jogo, então o grão inclui player_type."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - game_id
-              - player_id
-              - player_type
     columns:
       - name: game_id
         description: "Identificador único do jogo na NHL."

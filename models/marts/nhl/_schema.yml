@@ -13,7 +13,6 @@ models:
       - name: game_id
         description: "Id do jogo na NHL."
         tests:
-          - unique
           - not_null
       - name: season_id
         description: "Temporada no formato AAAAAAAA (ex.: 20242025)."
@@ -61,7 +60,6 @@ models:
       - name: player_id
         description: "Id do jogador na NHL."
         tests:
-          - unique
           - not_null
       - name: full_name
         description: "Nome completo do jogador, em minúsculas."
@@ -203,12 +201,6 @@ models:
     columns:
       - name: game_sk
         description: "Chave do jogo."
-        tests: &game_fk
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_game')
-                field: game_sk
       - name: game_date_sk
         description: "Data do jogo (AAAAMMDD), chave da dim_datas."
         tests: &date_fk
@@ -219,15 +211,8 @@ models:
                 field: data_sk
       - name: team_sk
         description: "Chave do time da linha."
-        tests: &team_fk
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_team')
-                field: team_sk
       - name: opponent_team_sk
         description: "Chave do time adversário."
-        tests: *team_fk
       - name: is_home
         description: "Verdadeiro quando o time da linha é o mandante."
       - name: goals_for
@@ -266,8 +251,6 @@ models:
         description: "Pontos na classificação: 2 vitória, 1 empate ou derrota na prorrogação/shootout (a partir de 1999-00), 0 derrota. Nulo em playoffs."
       - name: has_fight
         description: "Verdadeiro quando há ao menos uma briga do HockeyFights casada ao jogo."
-        tests:
-          - not_null
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -283,16 +266,13 @@ models:
     columns:
       - name: game_sk
         description: "Chave do jogo."
-        tests: *game_fk
       - name: game_date_sk
         description: "Data do jogo (AAAAMMDD), chave da dim_datas."
         tests: *date_fk
       - name: team_sk
         description: "Chave do time da linha."
-        tests: *team_fk
       - name: opponent_team_sk
         description: "Chave do time adversário."
-        tests: *team_fk
       - name: is_home
         description: "Verdadeiro quando o time da linha é o mandante."
       - name: period_number
@@ -321,24 +301,15 @@ models:
     columns:
       - name: game_sk
         description: "Chave do jogo."
-        tests: *game_fk
       - name: game_date_sk
         description: "Data do jogo (AAAAMMDD), chave da dim_datas."
         tests: *date_fk
       - name: player_sk
         description: "Chave do jogador."
-        tests: &player_fk
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_player')
-                field: player_sk
       - name: team_sk
         description: "Chave do time da linha."
-        tests: *team_fk
       - name: opponent_team_sk
         description: "Chave do time adversário."
-        tests: *team_fk
       - name: is_home
         description: "Verdadeiro quando o time da linha é o mandante."
       - name: player_type
@@ -377,19 +348,15 @@ models:
     columns:
       - name: game_sk
         description: "Chave do jogo."
-        tests: *game_fk
       - name: game_date_sk
         description: "Data do jogo (AAAAMMDD), chave da dim_datas."
         tests: *date_fk
       - name: player_sk
         description: "Chave do jogador."
-        tests: *player_fk
       - name: team_sk
         description: "Chave do time da linha."
-        tests: *team_fk
       - name: opponent_team_sk
         description: "Chave do time adversário."
-        tests: *team_fk
       - name: is_home
         description: "Verdadeiro quando o time da linha é o mandante."
       - name: sweater_number
@@ -432,7 +399,11 @@ models:
     columns:
       - name: game_sk
         description: "Chave do jogo."
-        tests: *game_fk
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_game')
+                field: game_sk
       - name: game_date_sk
         description: "Data do jogo (AAAAMMDD), chave da dim_datas."
         tests: *date_fk
@@ -456,10 +427,18 @@ models:
         description: "Coordenada Y do evento no rinque, em pés a partir do centro."
       - name: event_owner_team_sk
         description: "Chave do time que protagonizou o evento."
-        tests: *team_fk
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_sk
       - name: shooting_player_sk
         description: "Chave do jogador que chutou ou marcou."
-        tests: *player_fk
+        tests: &player_fk
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_sk
       - name: goalie_in_net_player_sk
         description: "Chave do goleiro no gol no momento do chute."
         tests: *player_fk

@@ -60,6 +60,17 @@ Naming convention is `_schema.yml` (leading underscore). Descriptions are succin
 - Marts and presentation models declare `config.meta` with `grain`, `primary_key`, `foreign_keys`, `source`,
   `refresh_frequency` and `historical_coverage`; staging columns declare `meta.source_column`.
 
+### Tests
+
+Add a test only if it can fail on its own:
+
+- One grain test per model (`unique` on the key or `unique_combination_of_columns`), never both for the same columns.
+  Do not repeat the grain in intermediate when the mart already tests it.
+- Do not test what the SQL guarantees: `COALESCE`d keys, closed `CASE`, boolean `::INT`, percentages of a subset.
+- `accepted_values` once, where the value enters (seed, staging or dimension), not on every pass-through.
+- `relationships` on incremental facts (the dimension may shrink) or when the key does not come from a join with that
+  same dimension.
+
 ### Domínio política
 
 `models/presentation/politica/_PRD.md` is the authority. Do not invent business rules: metric definitions live in

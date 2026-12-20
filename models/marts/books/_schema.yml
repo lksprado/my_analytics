@@ -20,10 +20,6 @@ models:
         description: "Chave do livro."
         data_tests:
           - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_book')
-                field: book_sk
       - name: created_date
         description: "Data da observação."
         data_tests:
@@ -34,8 +30,6 @@ models:
         description: "Preço de tabela, sem desconto, em R$."
       - name: price_new
         description: "Preço praticado na data da observação."
-        data_tests:
-          - not_null
       - name: discount
         description: "Desconto sobre o preço de tabela, em fração negativa (-0,25 = 25% off)."
       - name: observation_order
@@ -132,9 +126,6 @@ models:
         description: "Gênero do livro (ficcao, nao ficcao)."
         data_tests:
           - not_null
-          - accepted_values:
-              arguments:
-                values: ["ficcao", "nao ficcao"]
       - name: isbn
         description: "ISBN cadastrado na biblioteca (10 ou 13 dígitos); 0 quando não cadastrado."
       - name: isbn_13
@@ -161,12 +152,8 @@ models:
         description: "Subcategoria do livro; da biblioteca quando is_subcategory_seed, senão das fontes."
       - name: is_category_seed
         description: "True se a categoria foi cadastrada na biblioteca."
-        data_tests:
-          - not_null
       - name: is_subcategory_seed
         description: "True se a subcategoria foi cadastrada na biblioteca."
-        data_tests:
-          - not_null
       - name: cover_url
         description: "URL da capa."
       - name: model_run_at

@@ -23,19 +23,11 @@ models:
     columns:
       - name: ranking
         description: "Ordem de prioridade: faixa, depois maior economia contra a mediana."
-        data_tests:
-          - unique
-          - not_null
       - name: faixa_oportunidade
         description: >
           novo minimo (abaixo de todo preço anterior), empata com o minimo,
           desconto recorde (maior % de desconto já visto, com preço acima do mínimo porque
           a lista subiu) ou ate 5% acima do minimo - nesta ordem de precedência.
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['novo minimo', 'empata com o minimo', 'desconto recorde', 'ate 5% acima do minimo']
       - name: nome_livro
         description: "Título do livro, em minúsculas e sem acentos."
       - name: autores
@@ -136,14 +128,10 @@ models:
     columns:
       - name: book_sk
         description: "Chave do livro."
-        data_tests:
-          - not_null
       - name: data_sk
         description: "Chave AAAAMMDD para dim_datas."
       - name: data_observacao
         description: "Data da observação."
-        data_tests:
-          - not_null
       - name: ano
         description: "Ano com quatro dígitos."
       - name: mes
@@ -170,10 +158,6 @@ models:
         description: "TRUE numa única linha por livro por dia (primeiro autor em ordem alfabética)."
       - name: tipo_coleta
         description: "varredura completa ou destaques."
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['varredura completa', 'destaques']
       - name: data_varredura_referencia
         description: "Varredura cujo contexto de campanha foi atribuído à linha."
       - name: desconto_mediano_catalogo_pct
@@ -186,8 +170,6 @@ models:
         description: "Preço 'de' anunciado."
       - name: preco
         description: "Preço 'por' na data da observação."
-        data_tests:
-          - not_null
       - name: desconto_pct
         description: "Desconto sobre o preço de lista, em %."
       - name: fl_mudanca_preco_lista
@@ -244,35 +226,18 @@ models:
         source: "seeds.seed_biblioteca, raw_openlibrary.livros, raw_brasilapi.livros, raw_google_books.livros, raw_vide_editora.vide_raw_all_books_legacy, raw_vide_editora.vide_raw_category_pages, raw_vide_editora.vide_raw_home_featured"
         refresh_frequency: "sob demanda, quando a seed muda"
         historical_coverage: "estado atual, sem histórico"
-    data_tests:
-      - dbt_utils.equal_rowcount:
-          arguments:
-            compare_model: ref('dim_library_book')
     columns:
       - name: library_book_sk
         description: "Chave do livro da biblioteca."
         data_tests:
           - unique
           - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_library_book')
-                field: library_book_sk
       - name: name
         description: "Título do livro na biblioteca, em minúsculas e sem acento."
-        data_tests:
-          - not_null
       - name: author
         description: "Autor do livro na biblioteca, em minúsculas e sem acento."
-        data_tests:
-          - not_null
       - name: type
         description: "Gênero do livro (ficcao, nao ficcao)."
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ["ficcao", "nao ficcao"]
       - name: isbn
         description: "ISBN cadastrado na biblioteca (10 ou 13 dígitos); 0 quando não cadastrado."
       - name: isbn_13
@@ -297,12 +262,8 @@ models:
         description: "Subcategoria do livro; da biblioteca quando is_subcategory_seed, senão das fontes."
       - name: is_category_seed
         description: "True se a categoria foi cadastrada na biblioteca."
-        data_tests:
-          - not_null
       - name: is_subcategory_seed
         description: "True se a subcategoria foi cadastrada na biblioteca."
-        data_tests:
-          - not_null
       - name: cover_url
         description: "URL da capa."
       - name: model_run_at

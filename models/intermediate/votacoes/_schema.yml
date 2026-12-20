@@ -187,22 +187,9 @@ models:
         description: "Data da deliberação da matéria no Senado."
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - proposicao_id_nk
 
   - name: int_votos_unificados
     description: "Registros de voto das duas casas. Grão: parlamentar x votação."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - parlamentar_id_nk
-              - votacao_id_nk
     columns:
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
@@ -231,12 +218,6 @@ models:
 
   - name: int_votacoes_unificadas
     description: "Votações das duas casas. Grão: uma votação."
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - votacao_id_nk
     columns:
       - name: casa
         description: "Casa legislativa (CAMARA, SENADO)."
@@ -270,12 +251,6 @@ models:
   - name: int_orientacoes_unificadas
     description: "Orientações das lideranças das duas casas. Grão: liderança x votação."
     tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - casa
-              - votacao_origem_id
-              - sigla_lideranca
       # Garante que a orientação partidária não multiplica os votos em fct_votos.
       - dbt_utils.unique_combination_of_columns:
           arguments:
