@@ -1,6 +1,6 @@
 {{
   config(
-    tags = ['inflacao', 'staging'],
+    tags = ['groceries', 'staging'],
   )
 }}
 
@@ -42,11 +42,11 @@ renamed AS (
         {{ clean_string('category', 'lower') }}     AS category,
         {{ clean_string('product_name', 'lower') }} AS product_name,
         {{ clean_string('brand_name', 'lower') }}   AS brand_name,
-        high_price,
-        low_price,
+        high_price::NUMERIC(10, 2)                  AS high_price,
+        low_price::NUMERIC(10, 2)                   AS low_price,
         {{ extract_product_unit('product_name') }}  AS product_unity
     FROM unioned
-    WHERE LOWER(category) IN ('bebidas', 'carnes, aves e peixes', 'frios e congelados', 'hortifrúti', 'limpeza', 'mercearia', 'padaria e matinais')
+    WHERE LOWER(category) IN ('bebidas', 'carnes, aves e peixes', 'frios e congelados', 'higiene e perfumaria', 'hortifrúti', 'limpeza', 'mercearia', 'padaria e matinais')
 ),
 
 final AS (

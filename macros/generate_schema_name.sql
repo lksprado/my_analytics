@@ -1,12 +1,12 @@
 {#
     Schema = <camada>_<subpasta>, derivado do caminho do arquivo.
 
-      models/staging/avenue/stg_x.sql          -> staging_avenue
-      models/intermediate/financas/int_x.sql   -> intermediate_financas
-      models/marts/inflation/mrt_x.sql         -> marts_inflation
+      models/staging/vide/stg_x.sql            -> staging_vide
+      models/intermediate/books/int_x.sql      -> intermediate_books
+      models/marts/groceries/fct_x.sql         -> marts_groceries
       models/staging/nhl/parameters/vw_x.sql   -> staging_nhl   (só a 1ª subpasta conta)
       models/marts/x.sql                       -> marts         (sem subpasta)
-      snapshots/financas/snap_x.sql            -> snapshots_financas
+      snapshots/camara/snap_x.sql              -> snapshots_camara
       snapshots/snap_x.sql                     -> snapshots
       seeds/seed_x.csv                         -> seeds         (sempre, com ou sem subpasta)
 
