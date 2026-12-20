@@ -29,6 +29,16 @@ dbt seed -s seed_x --full-refresh
 sqlfluff lint models/                # lint with the dbt templater
 ```
 
+Every `run`, `build`, `test` and `seed` ends by looking for orphans: tables and views in the layer schemas that
+no model in the current branch produces. Prod drops them; dev only lists them.
+
+```bash
+dbt run-operation cleanup_orphans_camadas      # lists orphans, drops nothing
+dbt build -s x --vars 'limpar_orfaos: true'    # also drops the orphans
+```
+
+The flag ignores `-s` and drops everything missing from the current branch, including tables built from other branches.
+
 ### Where things go
 
 | Layer | Materialization | Prefix |
