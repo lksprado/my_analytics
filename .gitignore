@@ -4,3 +4,8 @@ dbt_packages/
 logs/
 __pycache__/
 .vscode/
+# Finanças pessoais ficam no projeto privado: nada disso pode voltar para este repositório público.
+/relatorios/
+/models/*/financas/
+/seeds/seed_investimentos_faltantes_*.csv
+/seeds/seed_daycoval_backfill.csv
