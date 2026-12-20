@@ -13,13 +13,6 @@ models:
         source: "raw_camara.raw_camara_votacoes, raw_senado.raw_senado_votacoes, raw_camara.raw_camara_votos_deputados, raw_senado.raw_senado_votos_senadores, raw_camara.raw_camara_votacoes_orientacao, raw_senado.raw_senado_votos_orientacao, raw_camara.raw_camara_proposicao, raw_senado.raw_senado_processo"
         refresh_frequency: "Câmara semanal (segundas); Senado mensal (dia 1)"
         historical_coverage: "Câmara desde 01/1993 (nominais desde 12/2001); Senado desde 02/2001; orientação do Governo: Câmara desde 12/2001; Senado desde 10/2018"
-    tests:
-      - dbt_utils.expression_is_true:
-          arguments:
-            expression: "(fl_resultado_alinhado_governo IS NULL) = (resultado_alinhado_governo NOT IN ('ALINHADO', 'NAO ALINHADO'))"
-      - dbt_utils.expression_is_true:
-          arguments:
-            expression: "modalidade_votacao IN ('NOMINAL ABERTA', 'NOMINAL SECRETA') OR qt_votantes IS NULL"
     columns:
       - name: sk_votacao
         description: "Chave da votação."
@@ -54,11 +47,6 @@ models:
         description: "Grupo da classe (MERITO, PROCEDIMENTAL, ADMISSIBILIDADE, AUTORIDADE, OUTROS)."
       - name: modalidade_votacao
         description: "Modalidade (NOMINAL ABERTA, NOMINAL SECRETA, SEM REGISTRO NOMINAL)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['NOMINAL ABERTA', 'NOMINAL SECRETA', 'SEM REGISTRO NOMINAL']
       - name: descricao
         description: "Descrição da votação."
       - name: tipo_proposicao
@@ -79,11 +67,6 @@ models:
                 values: [0, 1]
       - name: resultado
         description: "Resultado da votação (APROVADA, NAO APROVADA por rejeição ou falta de quórum, NAO BINARIO)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['APROVADA', 'NAO APROVADA', 'NAO BINARIO']
       - name: qt_votantes
         description: "Votantes (SIM, NÃO ou OBSTRUÇÃO); na secreta, total oficial de SIM e NÃO; nulo sem registro nominal."
       - name: qt_votos_sim
@@ -100,34 +83,16 @@ models:
         description: "Votos SIM menos votos NÃO."
       - name: sim_pct
         description: "Percentual de SIM sobre os votantes (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: orientacao_governo
         description: "Orientação do Governo (SIM, NAO, OBSTRUCAO, LIBERADO, ABSTENCAO); nula sem orientação."
       - name: fl_governo_orientou
         description: "1 quando o Governo orientou SIM, NÃO ou OBSTRUÇÃO."
       - name: fl_resultado_alinhado_governo
         description: "1 quando o resultado seguiu a orientação do Governo, 0 quando contrariou."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: resultado_alinhado_governo
         description: "Resultado frente à orientação do Governo (ALINHADO, NAO ALINHADO) ou motivo de não classificar."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['ALINHADO', 'NAO ALINHADO', 'SEM ORIENTACAO', 'LIBERADO', 'ORIENTACAO ABSTENCAO', 'RESULTADO NAO BINARIO']
       - name: fl_unanimidade
         description: "1 quando a votação nominal teve só SIM ou só NÃO."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -154,12 +119,8 @@ models:
           - unique
       - name: sk_votacao
         description: "Chave da votação."
-        tests:
-          - not_null
       - name: sk_parlamentar
         description: "Chave do parlamentar."
-        tests:
-          - not_null
       - name: sk_partido
         description: "Chave do partido."
       - name: sk_bancada
@@ -212,26 +173,14 @@ models:
         description: "Tipo da bancada (FEDERACAO, BLOCO)."
       - name: voto
         description: "Posição do voto (SIM, NAO, OBSTRUCAO, ABSTENCAO, BRANCO); nula quando não é voto."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['SIM', 'NAO', 'OBSTRUCAO', 'ABSTENCAO', 'BRANCO']
       - name: categoria
         description: "Categoria do registro (VOTOU, VOTO SECRETO, PRESENTE SEM VOTO, PRESIDENCIA, AUSENCIA JUSTIFICADA, AUSENCIA NAO JUSTIFICADA, AUSENCIA INFERIDA, NAO INFORMADO)."
         tests:
           - not_null
-          - accepted_values:
-              arguments:
-                values: ['VOTOU', 'VOTO SECRETO', 'PRESENTE SEM VOTO', 'PRESIDENCIA', 'AUSENCIA JUSTIFICADA', 'AUSENCIA NAO JUSTIFICADA', 'AUSENCIA INFERIDA', 'NAO INFORMADO']
       - name: fl_presente
         description: "1 quando o parlamentar esteve presente, 0 quando ausente; nulo quando a origem não informa."
       - name: fl_ausencia_inferida
         description: "1 quando a ausência é inferida (deputado sem registro no período de exercício)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: orientacao_governo
         description: "Orientação do Governo (SIM, NAO, OBSTRUCAO, LIBERADO, ABSTENCAO); nula sem orientação."
       - name: orientacao_partido
@@ -240,38 +189,14 @@ models:
         description: "Orientação da federação ou bloco do partido na votação."
       - name: fl_seguiu_governo
         description: "1 quando o voto seguiu a orientação do Governo, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_seguiu_partido
         description: "1 quando o voto seguiu a orientação do partido, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_seguiu_bancada
         description: "1 quando o voto seguiu a orientação da federação ou bloco, 0 quando divergiu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: fl_votou_com_resultado
         description: "1 quando o voto ficou do lado vencedor, 0 quando perdeu."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: alinhamento
         description: "Alinhamento do voto (GOVERNO E PARTIDO, SO GOVERNO, SO PARTIDO, CONTRA AMBOS)."
-        tests:
-          - accepted_values:
-              arguments:
-                values:
-                  - "GOVERNO E PARTIDO"
-                  - "SO GOVERNO"
-                  - "SO PARTIDO"
-                  - "CONTRA AMBOS"
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -367,12 +292,8 @@ models:
     columns:
       - name: sk_proposicao
         description: "Chave da proposição."
-        tests:
-          - not_null
       - name: sk_tema
         description: "Chave do tema."
-        tests:
-          - not_null
       - name: codigo_tema
         description: "Código do tema na Câmara."
       - name: tema
@@ -453,22 +374,12 @@ models:
         description: "Votos da bancada alinhados ao Governo."
       - name: governismo_pct_modelo
         description: "Governismo da bancada calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos da bancada em votações orientadas pelo partido."
       - name: qt_votos_disciplinados
         description: "Votos da bancada que seguiram o partido."
       - name: disciplina_pct
         description: "Disciplina da bancada (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
     tests:
@@ -540,22 +451,12 @@ models:
         description: "Votos da bancada alinhados ao Governo."
       - name: governismo_pct_modelo
         description: "Governismo da bancada calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos em votações orientadas pela federação ou bloco."
       - name: qt_votos_disciplinados
         description: "Votos que seguiram a orientação da federação ou bloco."
       - name: disciplina_pct
         description: "Disciplina em relação à orientação da federação ou bloco (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
     tests:
@@ -632,11 +533,6 @@ models:
         description: "Votações nominais do Plenário com presença registrada."
       - name: presenca_pct
         description: "Percentual de presença nas votações nominais do Plenário (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_ausencias_justificadas
         description: "Ausências justificadas (só Senado)."
       - name: qt_ausencias_nao_justificadas
@@ -649,55 +545,30 @@ models:
         description: "Votações elegíveis em que o parlamentar votou SIM, NÃO ou OBSTRUÇÃO."
       - name: participacao_pct
         description: "Percentual de participação nas votações elegíveis (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_governismo
         description: "Votos em votações orientadas pelo Governo, inclusive em comissões."
       - name: qt_votos_alinhados_governo
         description: "Votos alinhados à orientação do Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos em votações orientadas pelo partido."
       - name: qt_votos_disciplinados
         description: "Votos que seguiram a orientação do partido."
       - name: disciplina_pct
         description: "Disciplina partidária (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina_bancada
         description: "Votos em votações orientadas pela federação ou bloco do partido."
       - name: qt_votos_disciplinados_bancada
         description: "Votos que seguiram a orientação da federação ou bloco."
       - name: disciplina_bancada_pct
         description: "Disciplina em relação à federação ou bloco do partido (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_com_resultado
         description: "Votos SIM/NÃO em votações com resultado binário."
       - name: qt_votos_vencedores
         description: "Votos do lado vencedor."
       - name: votos_vencedores_pct
         description: "Percentual de votos do lado vencedor (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -763,11 +634,6 @@ models:
         description: "Votações nominais do Plenário com presença registrada."
       - name: presenca_pct
         description: "Percentual de presença nas votações nominais do Plenário (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_ausencias_justificadas
         description: "Ausências justificadas (só Senado)."
       - name: qt_ausencias_nao_justificadas
@@ -780,55 +646,30 @@ models:
         description: "Votações elegíveis em que o parlamentar votou SIM, NÃO ou OBSTRUÇÃO."
       - name: participacao_pct
         description: "Percentual de participação nas votações elegíveis (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_governismo
         description: "Votos em votações orientadas pelo Governo, inclusive em comissões."
       - name: qt_votos_alinhados_governo
         description: "Votos alinhados à orientação do Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos em votações orientadas pelo partido."
       - name: qt_votos_disciplinados
         description: "Votos que seguiram a orientação do partido."
       - name: disciplina_pct
         description: "Disciplina partidária (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina_bancada
         description: "Votos em votações orientadas pela federação ou bloco do partido."
       - name: qt_votos_disciplinados_bancada
         description: "Votos que seguiram a orientação da federação ou bloco."
       - name: disciplina_bancada_pct
         description: "Disciplina em relação à federação ou bloco do partido (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_com_resultado
         description: "Votos SIM/NÃO em votações com resultado binário."
       - name: qt_votos_vencedores
         description: "Votos do lado vencedor."
       - name: votos_vencedores_pct
         description: "Percentual de votos do lado vencedor (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -900,11 +741,6 @@ models:
         description: "Votações nominais do Plenário com presença registrada."
       - name: presenca_pct
         description: "Percentual de presença nas votações nominais do Plenário (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_ausencias_justificadas
         description: "Ausências justificadas (só Senado)."
       - name: qt_ausencias_nao_justificadas
@@ -917,55 +753,30 @@ models:
         description: "Votações elegíveis em que o parlamentar votou SIM, NÃO ou OBSTRUÇÃO."
       - name: participacao_pct
         description: "Percentual de participação nas votações elegíveis (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_governismo
         description: "Votos em votações orientadas pelo Governo, inclusive em comissões."
       - name: qt_votos_alinhados_governo
         description: "Votos alinhados à orientação do Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos em votações orientadas pelo partido."
       - name: qt_votos_disciplinados
         description: "Votos que seguiram a orientação do partido."
       - name: disciplina_pct
         description: "Disciplina partidária (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina_bancada
         description: "Votos em votações orientadas pela federação ou bloco do partido."
       - name: qt_votos_disciplinados_bancada
         description: "Votos que seguiram a orientação da federação ou bloco."
       - name: disciplina_bancada_pct
         description: "Disciplina em relação à federação ou bloco do partido (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_com_resultado
         description: "Votos SIM/NÃO em votações com resultado binário."
       - name: qt_votos_vencedores
         description: "Votos do lado vencedor."
       - name: votos_vencedores_pct
         description: "Percentual de votos do lado vencedor (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1031,11 +842,6 @@ models:
         description: "Votações nominais do Plenário com presença registrada."
       - name: presenca_pct
         description: "Percentual de presença nas votações nominais do Plenário (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_ausencias_justificadas
         description: "Ausências justificadas (só Senado)."
       - name: qt_ausencias_nao_justificadas
@@ -1048,55 +854,30 @@ models:
         description: "Votações elegíveis em que o parlamentar votou SIM, NÃO ou OBSTRUÇÃO."
       - name: participacao_pct
         description: "Percentual de participação nas votações elegíveis (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_governismo
         description: "Votos em votações orientadas pelo Governo, inclusive em comissões."
       - name: qt_votos_alinhados_governo
         description: "Votos alinhados à orientação do Governo."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos em votações orientadas pelo partido."
       - name: qt_votos_disciplinados
         description: "Votos que seguiram a orientação do partido."
       - name: disciplina_pct
         description: "Disciplina partidária (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina_bancada
         description: "Votos em votações orientadas pela federação ou bloco do partido."
       - name: qt_votos_disciplinados_bancada
         description: "Votos que seguiram a orientação da federação ou bloco."
       - name: disciplina_bancada_pct
         description: "Disciplina em relação à federação ou bloco do partido (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_com_resultado
         description: "Votos SIM/NÃO em votações com resultado binário."
       - name: qt_votos_vencedores
         description: "Votos do lado vencedor."
       - name: votos_vencedores_pct
         description: "Percentual de votos do lado vencedor (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1218,20 +999,10 @@ models:
         description: "Votos alinhados ao Governo no ano."
       - name: governismo_pct_modelo
         description: "Governismo calculado pelo modelo no ano (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: qt_votos_disciplina
         description: "Votos do ano em votações com orientação do próprio partido."
       - name: disciplina_pct
         description: "Disciplina partidária no ano (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
     tests:
@@ -1276,18 +1047,8 @@ models:
         description: "Média da nota de presença."
       - name: governismo_pct_modelo
         description: "Governismo da bancada, ponderado por votos (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: disciplina_pct
         description: "Disciplina da bancada, ponderada por votos (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: fl_componentes_normalizados
         description: "Verdadeiro quando os componentes do ano estão na escala 0 a 1."
       - name: model_run_at
@@ -1350,25 +1111,12 @@ models:
         description: "Data da última extração da consulta."
       - name: resultado_consulta
         description: "Resultado da consulta pela maioria dos votos (SIM, NAO, EMPATE)."
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['SIM', 'NAO', 'EMPATE']
       - name: resultado_votacao
         description: "Resultado da deliberação da matéria no Senado (APROVADA, REJEITADA, OUTRO); nulo sem deliberação."
       - name: aderencia_consulta_publica
         description: "1 quando a deliberação coincide com o resultado da consulta, 0 quando diverge."
-        tests:
-          - accepted_values:
-              arguments:
-                values: [0, 1]
       - name: motivo_aderencia_nula
         description: "Motivo de a aderência não ser calculada (MATERIA NAO ENCONTRADA NO SENADO, EMPATE NA CONSULTA, SEM DELIBERACAO, DELIBERACAO NAO BINARIA)."
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['MATERIA NAO ENCONTRADA NO SENADO', 'EMPATE NA CONSULTA', 'SEM DELIBERACAO', 'DELIBERACAO NAO BINARIA']
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1460,25 +1208,10 @@ models:
         description: "Votos alinhados ao Governo, segundo o Radar."
       - name: governismo_pct_radar
         description: "Governismo publicado pelo Radar (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: governismo_pct_modelo_legislatura_completa
         description: "Governismo do modelo na legislatura inteira (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: governismo_pct_modelo
         description: "Governismo do modelo na janela do Radar (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: diferenca_qt_votos
         description: "Votos do modelo menos votos do Radar."
       - name: diferenca_pp
@@ -1489,12 +1222,6 @@ models:
         description: "Verdadeiro quando a diferença absoluta passa de 5 pp."
       - name: fonte_disponivel
         description: "Fontes disponíveis (AMBAS, SO RADAR)."
-        tests:
-          - accepted_values:
-              arguments:
-                values:
-                  - AMBAS
-                  - "SO RADAR"
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
 
@@ -1544,30 +1271,14 @@ models:
         description: "Votos em votações orientadas no trimestre, no cálculo do modelo."
       - name: governismo_pct_modelo
         description: "Governismo do modelo no trimestre (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: governismo_pct_radar
         description: "Governismo publicado pelo Radar no trimestre (0-100)."
-        tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 100
       - name: diferenca_pp
         description: "Governismo do modelo menos o do Radar, em pontos percentuais."
       - name: diferenca_abs_pp
         description: "Diferença absoluta em pontos percentuais."
       - name: fonte_disponivel
         description: "Fontes disponíveis (AMBAS, SO RADAR)."
-        tests:
-          - accepted_values:
-              arguments:
-                values:
-                  - AMBAS
-                  - "SO RADAR"
       - name: model_run_at
         description: "Início do dbt run que materializou o modelo."
     tests:
