@@ -4,7 +4,7 @@
   O Ranking dos Políticos entrega a UF por extenso ('SAO PAULO'); a Câmara e o
   Senado entregam a sigla. Os quatro modelos de scores precisavam da conversão
   e cada um carregava sua própria cópia do CASE de 27 WHEN — o mesmo caminho
-  que levou normaliza_instituicao a existir.
+  que já fez divergir outros de-paras do projeto.
 
   Espera o valor já em maiúsculas e sem acento, como clean_string(campo,
   'upper') devolve. Sem correspondência o resultado é NULL, não a sigla

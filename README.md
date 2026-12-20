@@ -23,8 +23,8 @@ The connection comes from `~/.dbt/profiles.yml`, profile `my_analytics`, target 
 `postgres_dw` connection.
 
 ```bash
-dbt build -s stg_proventos+          # model and everything downstream of it, with tests
-dbt build -s models/marts/financas   # a folder
+dbt build -s stg_atacadao+           # model and everything downstream of it, with tests
+dbt build -s models/marts/groceries  # a folder
 dbt seed -s seed_x --full-refresh
 sqlfluff lint models/                # lint with the dbt templater
 ```
@@ -55,7 +55,6 @@ Presentation domains follow one rule: tables you would open together to answer a
 | `books` | What do I own, and which books are worth buying now? |
 | `groceries` | Which groceries got more expensive, and which are worth stocking up on? |
 | `energy` | How much do the solar panels generate, and how does the weather affect it? |
-| `financas` | How are the budget and the net worth doing? |
 | `politica` | How do members of Congress vote? |
 
 ## Deploy

@@ -2,8 +2,6 @@
     tags=["politica"]
 ) }}
 
-{#- Sem as datas especiais da família: domínio publicável. -#}
-
 WITH
 calendario AS (
     SELECT
