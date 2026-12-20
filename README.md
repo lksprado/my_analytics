@@ -39,6 +39,12 @@ dbt build -s x --vars 'limpar_orfaos: true'    # also drops the orphans
 
 The flag ignores `-s` and drops everything missing from the current branch, including tables built from other branches.
 
+### Personal finance runs only in dev
+
+`financas` and its staging models are disabled when the target is `prod`. The seeds `seed_investimentos_faltantes_*` and
+`seed_daycoval_backfill` hold personal positions, so they are in `.gitignore`: `dbt build` in dev needs those files on disk,
+and git does not back them up.
+
 ### Where things go
 
 | Layer | Materialization | Prefix |

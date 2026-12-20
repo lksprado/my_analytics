@@ -39,12 +39,26 @@ models:
     # Config indicated by + and applies to all files under models/example/
     staging:
       +materialized: table
+      # Finanças só roda em dev: os extratos são carregados só lá e as seeds pessoais não vão para o GitHub.
+      avenue: &so_em_dev
+        +enabled: "{{ target.name != 'prod' }}"
+      b3: *so_em_dev
+      google_sheets: *so_em_dev
+      seeds:
+        stg_ativos_lastro: *so_em_dev
+        stg_de_para_instituicoes_fgc: *so_em_dev
+        stg_investimentos_faltantes_deusa: *so_em_dev
+        stg_investimentos_faltantes_jessica: *so_em_dev
+        stg_investimentos_faltantes_lucas: *so_em_dev
+        stg_usd: *so_em_dev
     intermediate:
       +materialized: view
+      financas: *so_em_dev
     marts:
       +materialized: table
     presentation:
       +materialized: table
+      financas: *so_em_dev
 
 # Uma coluna inteiramente vazia no CSV é inferida como integer - data_emissao da Jéssica quebrava o UNION de int_renda_fixa_loop.
 seeds:
@@ -58,6 +72,9 @@ seeds:
         data_vencimento: date
     seed_investimentos_faltantes_jessica: *investimentos_faltantes
     seed_investimentos_faltantes_deusa: *investimentos_faltantes
+    seed_ativos_lastro: *so_em_dev
+    seed_cotacao_usd: *so_em_dev
+    seed_de_para_instituicoes_fgc: *so_em_dev
     seed_biblioteca:
       +column_types:
         isbn: text

@@ -2,6 +2,9 @@
 target/
 dbt_packages/
 logs/
+# Posições financeiras pessoais: o repositório é público. Ficam só no disco de dev.
+/seeds/seed_investimentos_faltantes_*.csv
+/seeds/seed_daycoval_backfill.csv
 # Só o diretório de saída dos PDFs, na raiz. Sem a barra inicial este
 # padrão casava com qualquer pasta chamada `relatorios` em qualquer nível —
 # e engolia o pacote compartilhado `scripts/relatorios/`.
