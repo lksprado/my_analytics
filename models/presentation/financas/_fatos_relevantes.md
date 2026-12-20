@@ -216,12 +216,26 @@ Eventos datados, fora da rotina, que explicam variação brusca com valores apro
 
 **Fato**: Lucas perde o emprego.
 
-**Contexto**: Lucas é desligado da Afya em 04/12/2026 terminando um contrato de trabalho iniciado em 15/07/2026.
+**Contexto**: Lucas é desligado da Afya em 04/12/2026 terminando um contrato de trabalho iniciado em 15/07/2026. Recebeu R$28.900 de rescisão + R$11.400 do salário normal de Dezembro. Esse montante é a reserva imediata que será consumida mas não será contabilizada no patrimônio. Para fins de equilíbrio com Jéssica, será considerado como receita R$10.000 mensais até seja iniciada outra renda.
 
-**Valor**: R$ 0
+**Valor**: R$ 28.900
 
 **Pessoas**: Lucas
 
-**Impacto em**: Receita
+**Impacto em**: Receita e Patrimônio
+
+**Status**: Realizado
+
+---
+
+**Fato**: 1 compra mensal no mercado a mais.
+
+**Contexto**: Visando antecipar os custos com a reforma tributária, em 18/12 Lucas foi mais uma vez ao mercado e fez uma compra grande do tipo que é feita no começo de cada mês..
+
+**Valor**: R$ 850
+
+**Pessoas**: Lucas
+
+**Impacto em**: Gastos com Mercado
 
 **Status**: Realizado
