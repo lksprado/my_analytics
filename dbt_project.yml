@@ -62,5 +62,6 @@ seeds:
       +column_types:
         isbn: text
 
+# Dev é compartilhado entre branches: sem a flag, a limpeza apagaria tabelas de outra branch.
 on-run-end:
-- "{{ cleanup_orphans_camadas(dry_run=false) }}"
+- "{{ cleanup_orphans_camadas(dry_run=(var('limpar_orfaos', target.name == 'prod') is not true)) }}"
