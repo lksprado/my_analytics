@@ -1,0 +1,293 @@
+version: 2
+
+models:
+  - name: stg_census_cbp
+    description: "County Business Patterns: estabelecimentos dos EUA com funcionários, por ano, atividade NAICS e faixa de tamanho do estabelecimento. A faixa 001 é o total das demais."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ano
+              - naics
+              - faixa_tamanho
+    columns:
+      - name: ano
+        description: "Ano de referência da estatística."
+        meta:
+          source_column: "ano"
+      - name: naics
+        description: "Código da atividade econômica no NAICS; 00 é o total de todos os setores."
+        meta:
+          source_column: "naics"
+      - name: naics_nivel
+        description: "Nível de detalhe do código NAICS, em dígitos: 0 no total, 2 no setor, até 6."
+        meta:
+          source_column: "naics"
+      - name: naics_descricao
+        description: "Nome da atividade econômica, em inglês."
+        meta:
+          source_column: "naics_descricao"
+      - name: naics_versao
+        description: "Ano da revisão do NAICS usada na classificação."
+        meta:
+          source_column: "naics_versao"
+      - name: faixa_tamanho
+        description: "Código da faixa de funcionários do estabelecimento na semana de 12 de março; 001 é o total."
+        meta:
+          source_column: "faixa_tamanho"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["001", "210", "220", "230", "241", "242", "251", "252", "254", "260"]
+      - name: faixa_tamanho_descricao
+        description: "Nome da faixa de tamanho, em inglês."
+        meta:
+          source_column: "faixa_tamanho_descricao"
+      - name: estabelecimentos
+        description: "Locais físicos com funcionários pagos em algum momento do ano; uma empresa pode ter vários."
+        meta:
+          source_column: "estab"
+      - name: empregados
+        description: "Funcionários em tempo integral e parcial na folha do período que inclui 12 de março; nulo quando retido."
+        meta:
+          source_column: "emp"
+      - name: empregados_marca
+        description: "Marca do Census em empregados: D e S são valores retidos, N não disponível, G, H e J ruído baixo, moderado e alto, r revisado, e letras de a a m são a faixa de emprego do valor retido."
+        meta:
+          source_column: "emp_f"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "N", "X", "G", "H", "J", "r", "a", "b", "c", "e", "f", "g", "h", "i", "j", "k", "l", "m"]
+      - name: folha_anual_mil_usd
+        description: "Salários, bônus e demais remunerações pagas no ano, em milhares de dólares; nulo quando retido."
+        meta:
+          source_column: "payann"
+      - name: folha_anual_marca
+        description: "Marca do Census em folha anual: D e S são valores retidos, N não disponível, G, H e J ruído baixo, moderado e alto, r revisado."
+        meta:
+          source_column: "payann_f"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "N", "X", "G", "H", "J", "r"]
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_census_nes
+    description: "Nonemployer Statistics: negócios dos EUA sem funcionários pagos, por ano e atividade NAICS. Os cortes de receita mudaram em 2022, o que limita a comparação com anos anteriores."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ano
+              - naics
+    columns:
+      - name: ano
+        description: "Ano de referência da estatística."
+        meta:
+          source_column: "ano"
+      - name: naics
+        description: "Código da atividade econômica no NAICS; 00 é o total de todos os setores."
+        meta:
+          source_column: "naics"
+      - name: naics_nivel
+        description: "Nível de detalhe do código NAICS, em dígitos: 0 no total, 2 no setor, até 6."
+        meta:
+          source_column: "naics"
+      - name: naics_descricao
+        description: "Nome da atividade econômica, em inglês."
+        meta:
+          source_column: "naics_descricao"
+      - name: naics_versao
+        description: "Ano da revisão do NAICS usada na classificação."
+        meta:
+          source_column: "naics_versao"
+      - name: negocios
+        description: "Negócios sem funcionários pagos, sujeitos a imposto de renda federal e com receita mínima anual; cada declaração de renda conta como um."
+        meta:
+          source_column: "nestab"
+      - name: receita_mil_usd
+        description: "Receita bruta, vendas e comissões declaradas ao fisco, em milhares de dólares."
+        meta:
+          source_column: "nrcptot"
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_census_bds
+    description: "Business Dynamics Statistics: firmas dos EUA com funcionários, por ano, atividade NAICS e faixa de tamanho da firma. Há faixas que se sobrepõem, e a firma com mais de uma atividade conta em cada uma."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ano
+              - naics
+              - faixa_tamanho
+    columns:
+      - name: ano
+        description: "Ano de referência da estatística."
+        meta:
+          source_column: "ano"
+      - name: naics
+        description: "Código da atividade econômica no NAICS; 00 é o total de todos os setores."
+        meta:
+          source_column: "naics"
+      - name: naics_nivel
+        description: "Nível de detalhe do código NAICS, em dígitos: 0 no total, 2 no setor, até 4."
+        meta:
+          source_column: "naics"
+      - name: naics_descricao
+        description: "Nome da atividade econômica, em inglês."
+        meta:
+          source_column: "naics_descricao"
+      - name: faixa_tamanho
+        description: "Código da faixa de funcionários somados em todos os estabelecimentos da firma; 001 é o total."
+        meta:
+          source_column: "faixa_tamanho"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["001", "612", "620", "630", "635", "640", "649", "650", "657", "658", "661", "671", "672", "680"]
+      - name: faixa_tamanho_descricao
+        description: "Nome da faixa de tamanho, em inglês."
+        meta:
+          source_column: "faixa_tamanho_descricao"
+      - name: firmas
+        description: "Empresas com funcionários, somando seus estabelecimentos; nulo quando retido."
+        meta:
+          source_column: "firm"
+      - name: firmas_marca
+        description: "Marca do Census em firmas: D é menos de três firmas, S problema de qualidade, X ausência ou zero estrutural, N não calculável."
+        meta:
+          source_column: "firm_f"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "X", "N"]
+      - name: estabelecimentos
+        description: "Locais físicos das firmas; nulo quando retido."
+        meta:
+          source_column: "estab"
+      - name: empregados
+        description: "Funcionários das firmas; nulo quando retido."
+        meta:
+          source_column: "emp"
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_census_bfs_mensal
+    description: "Business Formation Statistics mensal: pedidos de EIN e empresas formadas a partir deles, por mês, setor, geografia e série. Pedido não equivale a empresa aberta."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - mes_referencia
+              - ajuste_sazonal
+              - naics
+              - serie
+              - geografia
+    columns:
+      - name: mes_referencia
+        description: "Primeiro dia do mês do pedido de EIN."
+        meta:
+          source_column: "ano, mes"
+      - name: ajuste_sazonal
+        description: "Indica valor com ajuste sazonal."
+        meta:
+          source_column: "sa"
+      - name: naics
+        description: "Setor no NAICS; 00 é o total e Unclassified, os pedidos sem código."
+        meta:
+          source_column: "naics_sector"
+      - name: serie
+        description: "Série da BFS: pedidos (BA_BA), de alta propensão (BA_HBA), com salários previstos (BA_WBA) e de corporações (BA_CBA); empresas formadas em 4 ou 8 trimestres, reais (BF_BF), projetadas (BF_PBF) e combinadas (BF_SBF); e duração média até a formação (BF_DUR)."
+        meta:
+          source_column: "series"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["BA_BA", "BA_CBA", "BA_HBA", "BA_WBA", "BF_BF4Q", "BF_BF8Q", "BF_PBF4Q", "BF_PBF8Q", "BF_SBF4Q", "BF_SBF8Q", "BF_DUR4Q", "BF_DUR8Q"]
+      - name: geografia
+        description: "Sigla do estado, US para o país ou região do Census (NO Nordeste, MW Meio-Oeste, SO Sul, WE Oeste)."
+        meta:
+          source_column: "geo"
+      - name: valor
+        description: "Quantidade de pedidos ou de empresas; nas séries BF_DUR, duração média em trimestres. Nulo quando retido."
+        meta:
+          source_column: "valor"
+      - name: valor_marca
+        description: "Motivo da retenção: D é sigilo, S qualidade insuficiente e NA não disponível."
+        meta:
+          source_column: "valor"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["D", "S", "NA"]
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."
+
+  - name: stg_census_bfs_semanal
+    description: "Business Formation Statistics semanal: pedidos de EIN nos EUA por semana e atividade NAICS, sem ajuste sazonal. Os níveis de 2 e 3 dígitos repetem os mesmos pedidos."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - ano
+              - semana
+              - naics_nivel
+              - naics
+    columns:
+      - name: ano
+        description: "Ano do calendário semanal da BFS."
+        meta:
+          source_column: "ano"
+      - name: semana
+        description: "Semana do ano no calendário da BFS, que difere do ISO."
+        meta:
+          source_column: "semana"
+      - name: semana_inicio
+        description: "Primeiro dia da semana."
+        meta:
+          source_column: "inicio_semana"
+      - name: semana_fim
+        description: "Último dia da semana."
+        meta:
+          source_column: "fim_semana"
+      - name: naics
+        description: "Código da atividade no NAICS; o sufixo NFD indica setor sem maior detalhe e Unclassified, pedidos sem código."
+        meta:
+          source_column: "naics"
+      - name: naics_nivel
+        description: "Nível de detalhe do código NAICS, em dígitos (2 ou 3)."
+        meta:
+          source_column: "nivel"
+      - name: naics_descricao
+        description: "Nome da atividade econômica, em inglês."
+        meta:
+          source_column: "naics_descricao"
+      - name: pedidos
+        description: "Pedidos de EIN na semana, sem ajuste sazonal."
+        meta:
+          source_column: "valor"
+      - name: loaded_at_utc
+        description: "Momento da carga na raw, em UTC."
+        meta:
+          source_column: "loaded_at_utc"
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."

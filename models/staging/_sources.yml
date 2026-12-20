@@ -179,3 +179,19 @@ sources:
     tables:
       - name: livros
         description: "Edição encontrada para cada ISBN da seed_biblioteca."
+
+  - name: census
+    description: "U.S. Census Bureau: empresas por atividade (NAICS) nos EUA e pedidos de abertura."
+    schema: raw_census
+    loaded_at_field: loaded_at_utc
+    tables:
+      - name: cbp
+        description: "County Business Patterns: estabelecimentos com funcionários, por ano, NAICS e tamanho do estabelecimento."
+      - name: nes
+        description: "Nonemployer Statistics: negócios sem funcionários, por ano e NAICS."
+      - name: bds
+        description: "Business Dynamics Statistics: firmas com funcionários, por ano, NAICS e tamanho da firma."
+      - name: bfs_mensal
+        description: "Business Formation Statistics: pedidos de EIN por mês, setor, geografia e série."
+      - name: bfs_semanal
+        description: "Business Formation Statistics: pedidos de EIN por semana e NAICS de 2 e 3 dígitos, só EUA."
