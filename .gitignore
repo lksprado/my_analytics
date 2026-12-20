@@ -8,3 +8,5 @@ logs/
 /relatorios/
 __pycache__/
 .vscode/
+# Dados pessoais: o repositório é público. Ficam só no disco, e o relatório de finanças lê daqui.
+/models/presentation/financas/*.md
