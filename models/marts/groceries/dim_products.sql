@@ -44,8 +44,18 @@ final AS (
         unit_normalized,
         unity_type,
         unity_value,
+        -- Unidades dentro da embalagem: '36x56g', '4 un de 90g', 'com 4 de 90g'. Sem isso, o preço por kg sairia multiplicado.
         CASE
-            WHEN unity_type IN ('weight', 'volume') THEN {{ product_pack_units('product_name') }}
+            WHEN unity_type IN ('weight', 'volume')
+                THEN COALESCE(
+                        NULLIF(
+                            COALESCE(
+                                SUBSTRING(LOWER(product_name) FROM '\m(\d{1,4})\s*x\s*\d+(?:[.,]\d+)?\s*(?:kg|g|gramas?|ml|l|litros?)\M'),
+                                SUBSTRING(LOWER(product_name) FROM '\m(\d{1,4})\s*(?:un|und|unid|unidades?|latas?|garrafas?|saches?|pacotes?|barras?)\s+(?:de\s+|com\s+|x\s+)?\d+(?:[.,]\d+)?\s*(?:kg|g|gramas?|ml|l|litros?)\M'),
+                                SUBSTRING(LOWER(product_name) FROM '(?:c/|com)\s*(\d{1,4})\s+de\s+\d+(?:[.,]\d+)?\s*(?:kg|g|gramas?|ml|l|litros?)\M')
+                            )::INT, 0
+                        ), 1
+                    )
             ELSE 1
         END                                                           AS pack_units,
         product_name,
