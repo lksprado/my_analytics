@@ -58,21 +58,24 @@ unioned AS (
 )
 
 SELECT
-    casa,
-    ranking_id_nk,
-    congresso_id_fk,
-    nome,
-    nome_civil,
-    partido,
-    situacao,
-    slug,
-    {{ uf_sigla('uf', 4) }}             AS uf,
-    composicao_pontuacao_anos,
-    pontuacao_geral,
-    ranking_geral,
-    ranking_casa,
-    ranking_partido,
-    ranking_estado,
-    ranking_casa_estado,
+    t1.casa,
+    t1.ranking_id_nk,
+    t1.congresso_id_fk,
+    t1.nome,
+    t1.nome_civil,
+    t1.partido,
+    t1.situacao,
+    t1.slug,
+    t2.uf,
+    t1.composicao_pontuacao_anos,
+    t1.pontuacao_geral,
+    t1.ranking_geral,
+    t1.ranking_casa,
+    t1.ranking_partido,
+    t1.ranking_estado,
+    t1.ranking_casa_estado,
     '{{ run_started_at }}'::TIMESTAMPTZ AS model_run_at
-FROM unioned
+FROM unioned AS t1
+-- O Ranking traz a UF por extenso; grafia desconhecida fica nula.
+LEFT JOIN {{ ref('seed_ufs') }} AS t2
+    ON t1.uf = {{ clean_string('t2.nome_uf', 'upper') }}

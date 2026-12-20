@@ -50,23 +50,3 @@
         ELSE {{ unit_value }}
     END AS unity_value_normalized
 {%- endmacro %}
-
-
-{#- Unidades dentro da embalagem: '36x56g', '4 un de 90g', 'com 4 de 90g'. Sem isso, o preço por kg sairia multiplicado. -#}
-{% macro product_pack_units(expr) -%}
-    {%- set medida -%}
-        \d+(?:[.,]\d+)?\s*(?:kg|g|gramas?|ml|l|litros?)\M
-    {%- endset -%}
-    {%- set recipiente -%}
-        (?:un|und|unid|unidades?|latas?|garrafas?|saches?|pacotes?|barras?)
-    {%- endset -%}
-    COALESCE(
-        NULLIF(
-            COALESCE(
-                SUBSTRING(LOWER({{ expr }}) FROM '\m(\d{1,4})\s*x\s*{{ medida }}'),
-                SUBSTRING(LOWER({{ expr }}) FROM '\m(\d{1,4})\s*{{ recipiente }}\s+(?:de\s+|com\s+|x\s+)?{{ medida }}'),
-                SUBSTRING(LOWER({{ expr }}) FROM '(?:c/|com)\s*(\d{1,4})\s+de\s+{{ medida }}')
-            )::INT, 0
-        ), 1
-    )
-{%- endmacro %}
