@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_groceries_prices
+    description: "Preços do Atacadão com o histórico de cada produto. Grão: um produto por dia de coleta."
+    columns:
+      - name: created_date
+        description: "Data da coleta do preço."
+      - name: sku
+        description: "Identificador único do produto."
+      - name: high_price
+        description: "Preço de varejo (unidade avulsa), em R$."
+      - name: low_price
+        description: "Preço de atacado (compra em quantidade), em R$."
+      - name: observation_order
+        description: "Ordem cronológica da observação dentro do produto, começando em 1."
+      - name: first_price
+        description: "Preço de varejo na primeira observação do produto, em R$."
+      - name: prev_price
+        description: "Preço na observação anterior do mesmo produto, em R$."
+      - name: prev_observed_at
+        description: "Data da observação anterior do mesmo produto."
+      - name: min_price_before
+        description: "Menor preço observado antes desta linha, em R$."
+      - name: first_observed_at
+        description: "Primeira data em que o produto foi observado."
+      - name: last_observed_at
+        description: "Última data em que o produto foi observado."
+      - name: reference_date
+        description: "Data mais recente do dataset inteiro."
+      - name: total_observations
+        description: "Quantidade de dias em que o produto foi observado."
+      - name: min_price_ever
+        description: "Menor preço já observado para o produto, em R$."
+      - name: max_price_ever
+        description: "Maior preço já observado para o produto, em R$."
+      - name: avg_price_ever
+        description: "Preço médio de todas as observações do produto, em R$."
+      - name: days_since_prev_observation
+        description: "Dias decorridos desde a observação anterior."
+      - name: price_change
+        description: "Variação em relação à observação anterior, em R$."
+      - name: is_latest_observation
+        description: "True na observação mais recente do produto."
+      - name: is_price_drop
+        description: "True se o preço caiu em relação à observação anterior."
+      - name: is_price_increase
+        description: "True se o preço subiu em relação à observação anterior."
+      - name: is_record_low
+        description: "True se o preço ficou abaixo de todo preço anterior."
+      - name: days_since_last_observed
+        description: "Dias entre a última observação do produto e a data mais recente do dataset."
+      - name: is_stale_price
+        description: "True se o produto não é observado há mais de 45 dias."
+      - name: price_vs_min_ever
+        description: "Diferença entre o preço da linha e o mínimo histórico, em R$."
+      - name: pct_above_min_ever
+        description: "Quanto o preço da linha está acima do mínimo histórico, em %."
+      - name: is_at_record_low
+        description: "True se o preço da linha empata com o mínimo histórico."
+      - name: model_run_at
+        description: "Início do dbt run que materializou o modelo."

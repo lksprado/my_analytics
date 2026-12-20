@@ -3,7 +3,7 @@
 
       models/staging/avenue/stg_x.sql          -> staging_avenue
       models/intermediate/financas/int_x.sql   -> intermediate_financas
-      models/marts/inflation/mrt_x.sql         -> marts_inflation
+      models/marts/groceries/fct_x.sql         -> marts_groceries
       models/staging/nhl/parameters/vw_x.sql   -> staging_nhl   (só a 1ª subpasta conta)
       models/marts/x.sql                       -> marts         (sem subpasta)
       snapshots/financas/snap_x.sql            -> snapshots_financas
